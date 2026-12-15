@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--font:"Zilla Slab";--hw:700;--band:light-dark(#27485a,#16303e);--bi:#fff;--bg:light-dark(#fff,#1a1512);--ink:light-dark(#33231a,#f6ece4);--mute:light-dark(#6b574b,#c5b1a4);--line:light-dark(#dccfc6,#54433a);--panel:light-dark(#fff,#2a211c);--p:light-dark(#1f6b3f,#3f9d63);--r:light-dark(#f0862a,#ffb066);--any:light-dark(#6d3f1f,#e3a873);--plo:light-dark(#d3ebd9,#1f3d2a);--rlo:light-dark(#fde6cf,#4d3219);--alo:light-dark(#f0ddcb,#46321f)}
+:root{color-scheme:light dark;--font:"Zilla Slab";--hw:700;--band:light-dark(#27485a,#16303e);--bi:#fff;--bg:light-dark(#fff,#1a1512);--ink:light-dark(#33231a,#f6ece4);--mute:light-dark(#6b574b,#c5b1a4);--line:light-dark(#dccfc6,#54433a);--panel:light-dark(#fff,#2a211c);--p:light-dark(#1f6b3f,#3f9d63);--r:light-dark(#f0862a,#ffb066);--any:light-dark(#27485a,#93c3da);--plo:light-dark(#d3ebd9,#1f3d2a);--rlo:light-dark(#fde6cf,#4d3219);--alo:light-dark(#d5e3ea,#22343d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--font),system-ui,sans-serif;overflow-x:clip}
@@ -26,18 +26,19 @@ input:not([type=checkbox]),select,textarea{min-height:46px;width:100%;padding:8p
 header{background:var(--band);color:var(--bi);display:flex;justify-content:center;align-items:flex-end;gap:clamp(5px,1.4vw,13px);padding:clamp(16px,3vw,22px) 14px}
 header h1{font-size:clamp(41px,12vw,84px);line-height:1;letter-spacing:-.015em;white-space:nowrap;margin-bottom:.025em}
 header svg{width:clamp(82px,22vw,148px);flex:none;display:block}
+.poll header{padding-block:14px}.poll header svg{width:clamp(62px,15vw,92px)}.poll header h1{font-size:clamp(34px,8.6vw,54px)}
 .lg{fill:currentColor}.lg .g{fill:var(--band);stroke:var(--band);stroke-width:20;stroke-linejoin:round}.lg .l{fill:none;stroke:var(--band);stroke-width:9;stroke-linecap:round}.lg .k{fill:var(--band)}
 </style>
 <header><svg class="lg" viewBox="-66 118 470 526" aria-hidden="true"><path d="M258 440C264 439 281 438 292 434C303 430 313 424 322 416C331 408 340 391 344 386C344 390 343 403 341 410C339 417 333 424 334 426C335 428 342 426 348 422C354 418 368 404 372 400C370 405 357 426 360 428C363 430 387 413 392 410C388 415 379 433 370 442C361 451 349 458 338 462C327 466 314 467 304 466C294 465 284 462 276 458C268 454 261 443 258 440Z"/><path class="g" d="M176 404C183 405 204 409 216 412C228 415 241 415 250 420C259 425 264 432 272 440C280 448 288 461 298 470C308 479 321 488 330 496C339 504 348 511 354 520C360 529 365 539 366 548C367 557 366 566 362 574C358 582 351 589 344 593C337 597 326 600 318 599C310 598 304 594 298 590C292 586 290 577 284 572C278 567 270 561 262 558C254 555 242 553 234 554C226 555 220 562 212 566C204 570 195 575 186 576C177 577 168 575 160 570C152 565 145 560 140 548C135 536 130 518 130 500C130 482 130 456 138 440C146 424 170 410 176 404Z"/><path d="M200 404C192 400 168 386 150 380C132 374 110 370 90 370C70 370 49 374 32 382C15 390 1 403 -10 418C-21 433 -29 452 -36 472C-43 492 -47 519 -52 540C-57 561 -62 590 -64 600C-57 597 -36 586 -20 584C-4 582 15 583 30 588C45 593 61 603 72 612C83 621 92 635 96 640C97 635 100 619 104 610C108 601 115 586 118 586C121 586 123 608 124 612C127 609 135 601 140 594C145 587 144 579 152 570C160 561 182 568 190 540C198 512 198 427 200 404Z"/><path d="M176 404C183 405 204 409 216 412C228 415 241 415 250 420C259 425 264 432 272 440C280 448 288 461 298 470C308 479 321 488 330 496C339 504 348 511 354 520C360 529 365 539 366 548C367 557 366 566 362 574C358 582 351 589 344 593C337 597 326 600 318 599C310 598 304 594 298 590C292 586 290 577 284 572C278 567 270 561 262 558C254 555 242 553 234 554C226 555 220 562 212 566C204 570 195 575 186 576C177 577 168 575 160 570C152 565 145 560 140 548C135 536 130 518 130 500C130 482 130 456 138 440C146 424 170 410 176 404Z"/><path class="g" d="M84 200C87 202 96 212 100 212C104 212 107 206 106 198C105 190 98 168 96 162C98 165 105 178 108 180C111 182 113 181 115 176C117 171 118 154 118 150C119 154 123 169 126 174C129 179 135 183 138 182C141 181 142 176 143 168C144 160 146 141 146 136C147 142 150 164 154 172C158 180 163 185 168 186C173 187 178 184 182 178C186 172 187 161 191 152C195 143 204 127 206 122C205 129 203 153 202 165C201 177 200 186 201 194C202 202 206 209 210 212C214 215 218 216 222 213C226 210 226 203 234 192C242 181 266 153 273 145C270 152 258 176 253 188C248 200 244 210 242 220C240 230 240 242 241 250C242 258 246 266 249 270C252 274 254 276 260 273C266 270 269 263 282 254C295 245 330 226 340 220C334 226 312 247 302 258C292 269 285 277 280 286C275 295 272 306 271 313C270 320 272 327 276 331C280 335 288 337 298 335C308 333 321 327 338 320C355 313 390 297 400 292C396 297 384 312 374 322C364 332 351 342 340 349C329 356 317 360 306 363C295 366 284 366 276 370C268 374 264 376 260 386C256 396 261 423 254 430C247 437 224 430 218 430C218 422 222 398 220 384C218 370 214 356 208 344C202 332 195 324 184 314C173 304 157 296 144 284C131 272 118 258 108 244C98 230 88 207 84 200Z"/><path d="M84 200C87 202 96 212 100 212C104 212 107 206 106 198C105 190 98 168 96 162C98 165 105 178 108 180C111 182 113 181 115 176C117 171 118 154 118 150C119 154 123 169 126 174C129 179 135 183 138 182C141 181 142 176 143 168C144 160 146 141 146 136C147 142 150 164 154 172C158 180 163 185 168 186C173 187 178 184 182 178C186 172 187 161 191 152C195 143 204 127 206 122C205 129 203 153 202 165C201 177 200 186 201 194C202 202 206 209 210 212C214 215 218 216 222 213C226 210 226 203 234 192C242 181 266 153 273 145C270 152 258 176 253 188C248 200 244 210 242 220C240 230 240 242 241 250C242 258 246 266 249 270C252 274 254 276 260 273C266 270 269 263 282 254C295 245 330 226 340 220C334 226 312 247 302 258C292 269 285 277 280 286C275 295 272 306 271 313C270 320 272 327 276 331C280 335 288 337 298 335C308 333 321 327 338 320C355 313 390 297 400 292C396 297 384 312 374 322C364 332 351 342 340 349C329 356 317 360 306 363C295 366 284 366 276 370C268 374 264 376 260 386C256 396 261 423 254 430C247 437 224 430 218 430C218 422 222 398 220 384C218 370 214 356 208 344C202 332 195 324 184 314C173 304 157 296 144 284C131 272 118 258 108 244C98 230 88 207 84 200Z"/><path class="g" d="M104 352C110 353 130 352 142 356C154 360 168 368 178 376C188 384 201 396 204 404C207 412 204 421 198 424C192 427 177 427 166 422C155 417 140 408 130 396C120 384 108 359 104 352Z"/><path d="M104 352C110 353 130 352 142 356C154 360 168 368 178 376C188 384 201 396 204 404C207 412 204 421 198 424C192 427 177 427 166 422C155 417 140 408 130 396C120 384 108 359 104 352Z"/><path class="l" d="M152 462C138 490 138 518 154 542M300 566Q312 577 330 576"/><path class="k" d="M232 472q13-15 30-3-13 13-30 3Z"/><ellipse class="k" cx="342" cy="545" rx="7" ry="12" transform="rotate(-16 342 545)"/></svg><h1>Moose Meet</h1></header>
 
 <style>
-main{max-width:712px;margin:auto;padding:24px 16px 64px}
+main{max-width:712px;margin:auto;padding:18px 16px 48px}
 #title{font-size:clamp(26px,5vw,34px);text-align:center}.sub{text-align:center;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.tabs button{padding-inline:6px}
 .grid{display:grid;column-gap:4px;user-select:none;-webkit-user-select:none;padding-bottom:4px}
 .hd{font-weight:600;text-align:center;padding:4px 0 6px;line-height:1.2}.hd small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
-.tm{font-size:14px;color:var(--mute);text-align:right;padding-right:6px;line-height:1;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
-.c{min-height:0;height:22px;padding:0;border:0 solid var(--line);border-inline-width:2px;border-radius:0;background:var(--panel)}
+.tm{font-size:13px;color:var(--mute);text-align:right;padding-right:6px;line-height:1;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
+.grid .tm{height:var(--h,22px)}.tm:not(:empty){z-index:2}.grid .hd~.tm{overflow:visible}.c{min-height:0;height:var(--h,22px);padding:0;border:0 solid var(--line);border-inline-width:2px;border-radius:0;background:var(--panel)}
 .c.h{border-top-width:2px}.c.z{border-bottom-width:2px}
 .c:focus-visible{outline-color:var(--ink);outline-offset:-3px}
 #gMine .c{touch-action:none;cursor:crosshair}
@@ -45,11 +46,13 @@ main{max-width:712px;margin:auto;padding:24px 16px 64px}
 #gGroup .c.on{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg)}
 .gap{grid-column:1/-1;height:14px}
 .scroll{overflow-x:auto}
-.brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
+.brush em{font-style:normal}.brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
+#tz{width:auto}@media(max-width:600px){#tzw{flex-wrap:nowrap}#tzw label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tz{flex:1}#share{flex:none}.tabs button{font-size:16px}.brush{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}.brush button{flex-direction:column;gap:3px;padding:7px 2px;font-size:15px;line-height:1.1}.brush em{display:none}#title{font-size:25px}}
+.touch{display:none}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
 #shBox{display:grid;gap:8px;margin-top:14px;padding:16px;border:2px solid var(--line);border-radius:12px}
 </style>
 <main>
-<h2 id="title">Find a time that works</h2><p id="note" class="sub" hidden></p><p id="tzw" class="row mid" style="margin-top:10px" hidden><label for="tz" class="mute">Time zone</label><select id="tz" style="width:auto;max-width:100%"></select><button type="button" class="go" id="share">Share link</button></p>
+<h2 id="title">Find a time that works</h2><p id="note" class="sub" hidden></p><p id="tzw" class="row mid" style="margin-top:10px" hidden><label for="tz" class="mute">Time zone</label><select id="tz"></select><button type="button" class="go" id="share">Share link</button></p>
 <div id="shBox" hidden><b id="shT" role="status"></b><input id="shU" readonly aria-label="Link to this poll"></div>
 <p id="load" role="status" class="sub" style="margin-top:20px">Loading…</p>
 <div class="tabs" role="tablist" id="tabs" hidden><button role="tab" data-t="mine">Your availability</button><button role="tab" id="tabGroup" data-t="group">Group availability</button></div>
@@ -57,23 +60,26 @@ main{max-width:712px;margin:auto;padding:24px 16px 64px}
 <section id="mine" hidden>
 <form id="who"><div class="cols"><label>Your name<input id="name" maxlength="40" required autocomplete="name"></label><label>Password (optional)<input id="pass" type="password" maxlength="72" autocomplete="off"></label></div>
 <div class="row"><button class="go" id="goB">Continue</button><b id="whoE" role="alert"></b></div><p class="mute">Been here before? Use the same name to change your times. Without a password, anyone with the link can edit your times. Don’t reuse a real password.</p></form>
-<div id="paint" hidden><p class="row" style="justify-content:space-between"><span>Filling in as <b id="meN"></b></span><button class="lk" id="swap" type="button">Switch person</button></p>
+<div id="paint" hidden><p class="row" style="justify-content:space-between;margin-block:-6px"><span>Filling in as <b id="meN"></b></span><button class="lk" id="swap" type="button">Switch person</button></p>
 <div class="brush row" id="brush" role="group" aria-label="Mark times as"></div>
-<p class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mute" id="hint">Click and drag over the times you’re available. They save as you go, and you can come back to change them.</span><b id="st" role="status"></b></p>
+<p class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mute" id="hint"><span class="mouse">Click and drag over the times you’re available. You can come back and change them any time.</span><span class="touch">Drag over your times. To scroll, swipe on the hours.</span></span><b id="st" role="status"></b></p>
 <div class="scroll"><div class="grid" id="gMine" role="group" aria-label="Your availability"></div></div>
 </div>
 </section>
 
 <style>
-#legend{display:flex;align-items:center;gap:10px;margin:14px 0 8px}#legend div{flex:1;display:flex;height:22px;border:2px solid var(--line);border-radius:8px;overflow:hidden}#legend i{flex:1}
-#chips{margin-top:14px}#chips span{display:inline-flex}#chips button{border-radius:22px}#chips [aria-pressed=false]{color:var(--mute);text-decoration:line-through}
-#chips .x{border:0;background:none;padding:4px;min-width:36px;color:var(--mute)}
+#gtop{display:flex;align-items:center;gap:8px 18px;margin-bottom:8px}#mode{flex:none}#legend{flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px}#legend div{flex:1;display:flex;height:20px;border:2px solid var(--line);border-radius:8px;overflow:hidden}#legend i{flex:1}
+@media(max-width:600px){#gtop{display:block}#mode{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}#mode button{padding-inline:4px}}
+#chips{margin-top:8px}#chips span{display:inline-flex}#chips button{border-radius:22px;min-height:40px;padding:4px 14px;font-size:16px}#chips{gap:6px}#chips [aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+#chips .x{border:0;background:none;padding:0;min-width:30px;font-size:20px;color:var(--mute)}
 #best{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}#best button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
-#tip{position:fixed;z-index:9;width:max-content;max-width:min(280px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;pointer-events:none;overflow-wrap:anywhere}
+#tip{position:fixed;z-index:9;min-width:170px;max-width:min(320px,92vw);background:var(--ink);color:var(--bg);padding:12px 16px 14px;border-radius:12px;pointer-events:none;overflow-wrap:anywhere;box-shadow:0 6px 24px #0005}
+#tip h3{font-size:13px;font-weight:400;line-height:1.2;margin:10px 0 1px;opacity:.72}#tip h3:first-child{margin-top:0}#tip ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:600;line-height:1.3}#tip ul.two{columns:2;column-gap:18px}#tip .no{font-weight:400;text-decoration:line-through;opacity:.7}
+@media(max-width:600px){#tip{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:none;max-height:60vh;overflow:hidden}#tip ul{display:flex;flex-wrap:wrap;gap:0 16px;columns:auto!important}}
 </style>
 <section id="group" hidden>
-<div class="row mid" role="group" aria-label="How you want to meet" id="mode"></div>
-<div id="legend"><span id="lo"></span><div id="sw" aria-hidden="true"></div><span id="hi"></span></div>
+<div id="gtop"><div class="row mid" role="group" aria-label="How you want to meet" id="mode"></div>
+<div id="legend"><span id="lo"></span><div id="sw" aria-hidden="true"></div><span id="hi"></span></div></div>
 <div class="scroll"><div class="grid" id="gGroup" role="group" aria-label="Group availability"></div></div>
 <p id="none" class="sub" style="margin-top:14px" hidden><span id="noneT"></span> <button class="lk" id="ex" hidden>See an example heatmap</button></p>
 <div class="row mid" id="chips"></div>
@@ -142,7 +148,7 @@ const shown=()=>people.filter(x=>!off.has(x.id));
 const times=()=>{const a=[];for(let m=ev.from;m+ev.step<=ev.to;m+=ev.step)a.push(m);return a};
 
 
-function setTab(t){tab=t;tip();for(const x of['mine','group','set'])$(x).hidden=x!==t;$('tabs').hidden=$('tzw').hidden=t==='set'||!ev;if(t==='set')$('shBox').hidden=true;$('toSet').hidden=t==='set'||!edit||!ev;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);if(t==='group')drawGroup();if(t==='set')fillForm()}
+function setTab(t){tab=t;tip();for(const x of['mine','group','set'])$(x).hidden=x!==t;$('tabs').hidden=$('tzw').hidden=t==='set'||!ev;if(t==='set')$('shBox').hidden=true;$('toSet').hidden=t==='set'||!edit||!ev;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);if(t==='group')drawGroup();if(t==='set')fillForm();document.body.classList.toggle('poll',t!=='set');fitAll()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
 const link=()=>location.origin+location.pathname+'?p='+pid;
 $('share').onclick=async()=>{$('shBox').hidden=false;$('shU').value=link();try{await navigator.clipboard.writeText(link());$('shT').textContent='Link copied'}catch{$('shT').textContent='Copy this link';$('shU').focus();$('shU').select()}};
@@ -162,7 +168,7 @@ for(const g of[$('gMine'),$('gGroup')])g.addEventListener('keydown',e=>{const c=
 
 /* your times */
 const L={p:'In person',r:'Remote',b:'Either'};
-$('brush').innerHTML=[['b','Either'],['p','In person only'],['r','Remote only'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i>${t}</button>`).join('');
+$('brush').innerHTML=[['b','Either'],['p','In person<em> only</em>'],['r','Remote<em> only</em>'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i><span>${t}</span></button>`).join('');
 $('brush').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=b.dataset.k;for(const x of $('brush').children)x.setAttribute('aria-pressed',x===b)};
 function drawMine(box){for(const c of cells($('gMine'))){const{d,m}=at(c);let v=val(draft,d,m,ev.step).c;if(box&&inBox(c,box))v=brush;
  const cl=c.dataset.k+(v?' '+v:'');if(c.className!==cl)c.className=cl;c.setAttribute('aria-label',`${say(d,m)}, ${L[v]||'not available'}`)}}
@@ -205,13 +211,17 @@ $('chips').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f
  else if(asking!==p.id)asking=p.id;else{asking=null;try{await rpc('remove_person',{pid,k:key0,person:p.id});await load()}catch{}}
  drawGroup()};
 const heat=f=>f?`color-mix(in oklab,var(--${mode}) ${Math.round(f*100)}%,var(--${mode[0]}lo))`:'var(--panel)';
-const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','Either'],['p','In person'],['r','Remote'],['','Can’t make it']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k].join(', ')])};
+const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','In person or remote'],['p','In person'],['r','Remote'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
 let tipEl=null;
-function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<b>${esc(say(s.d,s.m,s.len))}</b>`+whoAt(s).map(([a,b])=>`<div>${a}: ${esc(b)}</div>`).join('');document.body.append(t);
- const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';t.style.top=(r.top-h-8>0?r.top-h-8:r.bottom+8)+'px'}
+function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<h3>${esc(say(s.d,s.m,s.len))}</h3>`+whoAt(s).map(([a,b,no])=>`<h3>${a}</h3><ul class="${no?'no ':''}${b.length>6?'two':''}">${b.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('');document.body.append(t);
+ const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;const side=r.width<innerWidth*.5,rt=r.right+10+w<innerWidth-8;t.style.left=(side?(rt?r.right+10:Math.max(8,r.left-w-10)):Math.max(8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,Math.min(innerHeight-h-8,side?r.top+r.height/2-h/2:r.top-h-8))+'px'}
 const gg=$('gGroup'),show=e=>{const c=e.target.closest('.c');if(c&&list().length)tip(c,{...at(c),len:ev.step})};
 gg.addEventListener('pointerover',show);gg.addEventListener('click',show);gg.addEventListener('focusin',show);gg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip()});gg.addEventListener('focusout',()=>tip());
 addEventListener('scroll',()=>tip(),{passive:true,capture:true});addEventListener('pointerdown',e=>{if(!e.target.closest('#gGroup,#best'))tip()});addEventListener('keydown',e=>{if(e.key==='Escape')tip()});
+function fit(g){if(!ev||!g.offsetParent)return;const mine=g!==gg,st=ev.step,n=new Set([...cells(g)].map(c=>c.dataset.i)).size,hd=g.querySelector('.hd').offsetHeight,sh=$('shBox').hidden?0:$('shBox').offsetHeight+14,
+ top=g.getBoundingClientRect().top+scrollY+hd-sh,under=mine?18:$('chips').offsetHeight+24,k=st/30,min=mine?(st<30?10:16*k):(st<30?7:12*k),max=st<30?12:st>30?34:22;
+ g.style.setProperty('--h',Math.round(Math.max(min,Math.min(max,(innerHeight-top-under)/n))*2)/2+'px')}
+const fitAll=()=>{fit($('gMine'));fit(gg)};addEventListener('resize',fitAll);document.fonts?.ready.then(fitAll);
 function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}const P=list();chips(P);const S=P.filter(x=>!off.has(x.id)),n=S.length;
  $('none').hidden=!ex&&people.length>1;$('noneT').textContent=ex?'These are made-up people.':people.length?'Only one person has answered so far.':'No one has answered yet.';$('ex').hidden=!edit;$('ex').textContent=ex?'Back to your poll':'See an example heatmap';
  $('legend').hidden=$('bw').hidden=!P.length;$('lo').textContent='0/'+n;$('hi').textContent=n+'/'+n+' available';$('sw').innerHTML=Array.from({length:n+1},(_,i)=>`<i style="background:${heat(n?i/n:0)}"></i>`).join('');
@@ -220,7 +230,7 @@ function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}
  const len=+$('len').value,all=[];
  for(const d of ev.days)for(let m=ev.from;m+len<=ev.to;m+=ev.step){const v=S.map(x=>val(x.map,d,m,len)).filter(fits);if(v.length)all.push({d,m,k:v.length,p:v.filter(x=>x.p).length,o:ev.days.indexOf(d)})}
  all.sort((a,b)=>b.k-a.k||b.p-a.p||a.o-b.o||a.m-b.m);const top=[];for(const x of all){if(top.length>2)break;if(!top.some(t=>t.d===x.d&&Math.abs(t.m-x.m)<len))top.push(x)}
- $('best').innerHTML=top.map(x=>`<li><button type="button" data-d="${esc(x.d)}" data-m="${x.m}"><span>${esc(say(x.d,x.m,len))}</span><b>${x.k}/${n}</b></button></li>`).join('')||'<li class="mute">No time that long works for anyone shown.</li>'}
+ $('best').innerHTML=top.map(x=>`<li><button type="button" data-d="${esc(x.d)}" data-m="${x.m}"><span>${esc(say(x.d,x.m,len))}</span><b>${x.k}/${n}</b></button></li>`).join('')||'<li class="mute">No time that long works for anyone shown.</li>';fit(gg)}
 $('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m}=b.dataset;sel={d,m:+m,len:+$('len').value};drawGroup();tip($('best').querySelector(`[data-d="${d}"][data-m="${m}"]`),sel)};
 
 /* settings */
@@ -263,7 +273,7 @@ let last='';
 async function load(){const r=await rpc('get_poll',{pid});if(!r)return false;const k=JSON.stringify(r);if(k===last)return true;last=k;people=r.people.map(x=>({id:x.id,name:x.name,map:toMap(x.runs)}));applyEvent(r.poll);return true}
 function drawTz(){const k=ev.tz+viewTz;if($('tz').dataset.k!==k){$('tz').dataset.k=k;$('tz').innerHTML=tzList([viewTz,myTz,ev.tz||myTz])}$('tz').value=viewTz}
 $('tz').onchange=()=>{viewTz=$('tz').value;store.set('view-tz',viewTz);if(ev)regrid()};
-function regrid(){tip();const k=JSON.stringify([ev.days,ev.from,ev.to,ev.step,ev.tz,viewTz]);if(k===gridKey)return;gridKey=k;conv={};build($('gMine'));build(gg);drawMine();if(tab==='group')drawGroup()}
+function regrid(){tip();const k=JSON.stringify([ev.days,ev.from,ev.to,ev.step,ev.tz,viewTz]);if(k===gridKey)return;gridKey=k;conv={};build($('gMine'));build(gg);drawMine();if(tab==='group')drawGroup();fitAll()}
 function applyEvent(d){ev={...d,days:d.days.map(String)};$('load').hidden=true;$('title').textContent=ev.title;document.title=ev.title+' · Moose Meet';drawTz();regrid();
  $('tabGroup').textContent='Group availability'+(people.length?` (${people.length})`:'');if(!tab||tab==='set'&&!edit)setTab('mine');else if(tab==='group')drawGroup()}
 addEventListener('popstate',()=>location.reload());
