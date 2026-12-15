@@ -44,12 +44,12 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 .c.h{border-top:2px solid var(--hour)}.c.z{border-bottom-width:2px}
 .c:focus-visible{outline-color:var(--ink);outline-offset:-3px}
 #gMine .c{touch-action:none;cursor:crosshair}
-.p{background:var(--p)!important}.r{background:var(--r)!important}.b{background:linear-gradient(90deg,var(--p) 50%,var(--r) 50%)!important}
+.p{background:var(--p)!important}.r{background:var(--r)!important}.b{background:var(--p)!important}
 #gGroup .c.on{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg)}
 .gap{grid-column:1/-1;height:14px}
 .scroll{overflow-x:auto}
-.brush em{font-style:normal}.brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
-#tz{width:auto}@media(max-width:600px){#tzw{flex-wrap:nowrap}#tzw label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tz{flex:1}#share{flex:none}.tabs button{font-size:16px}.brush{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}.brush button{flex-direction:column;gap:3px;padding:7px 2px;font-size:15px;line-height:1.1}.brush em{display:none}#title{font-size:25px}}
+.brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
+#tz{width:auto}@media(max-width:600px){#tzw{flex-wrap:nowrap}#tzw label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tz{flex:1}#share{flex:none}.tabs button{font-size:16px}.brush{display:grid;grid-template-columns:1.5fr 1fr 1fr;margin-top:8px}.brush button{flex-direction:column;gap:3px;padding:7px 2px;font-size:15px;line-height:1.1}#title{font-size:25px}}
 .touch{display:none}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
 #shBox{display:grid;gap:8px;margin-top:14px;padding:16px;border:2px solid var(--line);border-radius:12px}
 </style>
@@ -71,7 +71,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 
 <style>
 #gtop{margin-bottom:6px}#legend{margin-top:10px;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px}#legend div{flex:1;display:flex;height:20px;border:2px solid var(--line);border-radius:8px;overflow:hidden}#legend i{flex:1}
-@media(max-width:600px){#mode{display:grid;grid-template-columns:repeat(3,1fr)}#mode button{padding-inline:4px}}
+@media(max-width:600px){#mode{display:grid;grid-template-columns:repeat(2,1fr)}#mode button{padding-inline:4px}}
 #chips{margin-top:8px}#chips span{display:inline-flex}#chips button{border-radius:22px;min-height:40px;padding:4px 14px;font-size:16px}#chips{gap:6px}#chips [aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 
 #best{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}#best button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -144,7 +144,7 @@ const say=(d,m,len)=>{const x=disp(d,m);return dayName(x.d)+(len?`, ${clock(x.m)
 
 
 /* ranges <-> 15-minute atoms */
-function toMap(runs){const o={};for(const x of Array.isArray(runs)?runs:[]){if(!x||!/^[prb]$/.test(x.m)||!(x.b<=1440)||!(x.a>=0))continue;for(let m=+x.a;m<x.b;m+=ATOM)o[key(x.d,m)]=x.m}return o}
+function toMap(runs){const o={};for(const x of Array.isArray(runs)?runs:[]){if(!x||!/^[prb]$/.test(x.m)||!(x.b<=1440)||!(x.a>=0))continue;for(let m=+x.a;m<x.b;m+=ATOM)o[key(x.d,m)]=x.m==='p'?'b':x.m}return o}
 function toRuns(map){const by={};for(const k in map){const i=k.lastIndexOf('_');(by[k.slice(0,i)]??=[]).push([+k.slice(i+1),map[k]])}
  const out=[];for(const d in by){let c=null;for(const[m,v]of by[d].sort((a,b)=>a[0]-b[0])){if(c&&c.b===m&&c.m===v)c.b+=ATOM;else out.push(c={d,a:m,b:m+ATOM,m:v})}}return out}
 function val(map,d,a,len){let p=true,r=true,any=true;for(let m=a;m<a+len;m+=ATOM){const v=map[key(d,m)];if(!v)any=false;if(v!=='p'&&v!=='b')p=false;if(v!=='r'&&v!=='b')r=false}return{p,r,any,c:p&&r?'b':p?'p':r?'r':''}}
@@ -172,8 +172,8 @@ for(const g of[$('gMine'),$('gGroup')])g.addEventListener('keydown',e=>{const c=
  const n=g.querySelector(`[data-i="${+c.dataset.i+v[0]}"][data-j="${+c.dataset.j+v[1]}"]`);if(n){c.tabIndex=-1;n.tabIndex=0;n.focus()}});
 
 /* your times */
-const L={p:'In person',r:'Remote',b:'Either'};
-$('brush').innerHTML=[['b','Either'],['p','In person<em> only</em>'],['r','Remote<em> only</em>'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i><span>${t}</span></button>`).join('');
+const L={b:'in person or remote',r:'remote only'};
+$('brush').innerHTML=[['b','In person or remote'],['r','Remote only'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i><span>${t}</span></button>`).join('');
 $('brush').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=b.dataset.k;for(const x of $('brush').children)x.setAttribute('aria-pressed',x===b)};
 function drawMine(box){for(const c of cells($('gMine'))){const{d,m}=at(c);let v=val(draft,d,m,ev.step).c;if(box&&inBox(c,box))v=brush;
  const cl=c.dataset.k+(v?' '+v:'');if(c.className!==cl)c.className=cl;c.setAttribute('aria-label',`${say(d,m)}, ${L[v]||'not available'}`)}}
@@ -204,7 +204,7 @@ async function save(){if(saving||!dirty||!who)return;saving=true;const body=toRu
 const EX=()=>{const D=ev.days,T=ev.to-ev.from,f=x=>ev.from+Math.round(x*T/ev.step)*ev.step;return[['Ana',[[0,.1,.5,'b'],[1,.2,.8,'p'],[2,0,.4,'r'],[3,.3,.7,'b'],[4,.5,1,'r']]],['Ben',[[0,.25,.75,'r'],[1,.3,.7,'b'],[3,.2,.6,'p'],[4,.4,.9,'b']]],['Chloe',[[1,.1,.6,'p'],[2,.2,.7,'r'],[3,.4,.9,'b']]],['Dev',[[0,0,.4,'p'],[1,.4,1,'b'],[2,.3,.6,'b'],[3,.35,.65,'r'],[4,.1,.6,'p']]]].map(([name,r],i)=>({id:'ex'+i,name,map:toMap(r.filter(x=>D[x[0]]).map(([j,a,b,m])=>({d:D[j],a:f(a),b:f(b),m})))}))};
 const list=()=>ex?EX():people;
 $('ex').onclick=()=>{ex=!ex;off.clear();drawGroup()};
-$('mode').innerHTML=[['any','Either way'],['p','In person'],['r','Remote']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+$('mode').innerHTML=[['any','In person or remote'],['p','In person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);drawGroup()};
 $('len').onchange=()=>drawGroup();
 let chipKey='';
@@ -215,7 +215,7 @@ $('chips').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f
  off.has(p.id)?off.delete(p.id):off.add(p.id);
  drawGroup()};
 const heat=f=>f?`color-mix(in oklab,var(--${mode}) ${Math.round(f*100)}%,var(--${mode[0]}lo))`:'var(--panel)';
-const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','In person or remote'],['p','In person'],['r','Remote'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
+const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','In person'],['r','Remote'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
 let tipEl=null;
 function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<h3>${esc(say(s.d,s.m,s.len))}</h3>`+whoAt(s).map(([a,b,no])=>`<h3>${a}</h3><ul class="${no?'no ':''}${b.length>6?'two':''}">${b.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('');document.body.append(t);
  const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;const side=r.width<innerWidth*.5,rt=r.right+10+w<innerWidth-8;t.style.left=(side?(rt?r.right+10:Math.max(8,r.left-w-10)):Math.max(8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,Math.min(innerHeight-h-8,side?r.top+r.height/2-h/2:r.top-h-8))+'px'}
