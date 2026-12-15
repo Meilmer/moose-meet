@@ -57,7 +57,7 @@ main{max-width:712px;margin:auto;padding:24px 16px 64px}
 <section id="mine" hidden>
 <form id="who"><div class="cols"><label>Your name<input id="name" maxlength="40" required autocomplete="name"></label><label>Password (optional)<input id="pass" type="password" maxlength="72" autocomplete="off"></label></div>
 <div class="row"><button class="go" id="goB">Continue</button><b id="whoE" role="alert"></b></div><p class="mute">Been here before? Use the same name to change your times. Without a password, anyone with the link can edit your times. Don’t reuse a real password.</p></form>
-<div id="paint" hidden><p class="row" style="justify-content:space-between"><span>Filling in as <b id="meN"></b></span><button class="lk" id="sw" type="button">Switch person</button></p>
+<div id="paint" hidden><p class="row" style="justify-content:space-between"><span>Filling in as <b id="meN"></b></span><button class="lk" id="swap" type="button">Switch person</button></p>
 <div class="brush row" id="brush" role="group" aria-label="Mark times as"></div>
 <p class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mute" id="hint">Click and drag over the times you’re available. They save as you go, and you can come back to change them.</span><b id="st" role="status"></b></p>
 <div class="scroll"><div class="grid" id="gMine" role="group" aria-label="Your availability"></div></div>
@@ -181,7 +181,7 @@ function enter(r,token){who={name:r.name,token};store.set('mm-me-'+pid,{token});
 $('who').onsubmit=async e=>{e.preventDefault();$('whoE').textContent='';$('goB').disabled=true;
  try{const r=await rpc('sign_in',{pid,person:$('name').value,pass:$('pass').value});if(r.ok){enter(r,r.token);$('pass').value=''}else $('whoE').textContent='That name is taken here, and the password doesn’t match.'}
  catch{$('whoE').textContent='Couldn’t connect. Try again.'}$('goB').disabled=false};
-$('sw').onclick=async()=>{clearTimeout(timer);await save();if(dirty)return;who=null;draft={};store.del('mm-me-'+pid);$('name').value='';drawWho();$('name').focus()};
+$('swap').onclick=async()=>{clearTimeout(timer);await save();if(dirty)return;who=null;draft={};store.del('mm-me-'+pid);$('name').value='';drawWho();$('name').focus()};
 function touched(){dirty=true;status('Saving…');clearTimeout(timer);timer=setTimeout(save,600)}
 async function save(){if(saving||!dirty||!who)return;saving=true;const body=toRuns(draft),me=who;let ok=false,gone=false;
  try{ok=await rpc('save_times',{pid,tok:me.token,times:body},true);gone=!ok}catch{}
