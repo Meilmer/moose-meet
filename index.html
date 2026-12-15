@@ -172,8 +172,8 @@ for(const g of[$('gMine'),$('gGroup')])g.addEventListener('keydown',e=>{const c=
  const n=g.querySelector(`[data-i="${+c.dataset.i+v[0]}"][data-j="${+c.dataset.j+v[1]}"]`);if(n){c.tabIndex=-1;n.tabIndex=0;n.focus()}});
 
 /* your times */
-const L={b:'in person or remote',r:'remote only'};
-$('brush').innerHTML=[['b','In person or remote'],['r','Remote only'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i><span>${t}</span></button>`).join('');
+const L={b:'in person if needed',r:'remote only'};
+$('brush').innerHTML=[['b','In person if needed'],['r','Remote only'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i><span>${t}</span></button>`).join('');
 $('brush').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=b.dataset.k;for(const x of $('brush').children)x.setAttribute('aria-pressed',x===b)};
 function drawMine(box){for(const c of cells($('gMine'))){const{d,m}=at(c);let v=val(draft,d,m,ev.step).c;if(box&&inBox(c,box))v=brush;
  const cl=c.dataset.k+(v?' '+v:'');if(c.className!==cl)c.className=cl;c.setAttribute('aria-label',`${say(d,m)}, ${L[v]||'not available'}`)}}
@@ -204,7 +204,7 @@ async function save(){if(saving||!dirty||!who)return;saving=true;const body=toRu
 const EX=()=>{const D=ev.days,T=ev.to-ev.from,f=x=>ev.from+Math.round(x*T/ev.step)*ev.step;return[['Ana',[[0,.1,.5,'b'],[1,.2,.8,'p'],[2,0,.4,'r'],[3,.3,.7,'b'],[4,.5,1,'r']]],['Ben',[[0,.25,.75,'r'],[1,.3,.7,'b'],[3,.2,.6,'p'],[4,.4,.9,'b']]],['Chloe',[[1,.1,.6,'p'],[2,.2,.7,'r'],[3,.4,.9,'b']]],['Dev',[[0,0,.4,'p'],[1,.4,1,'b'],[2,.3,.6,'b'],[3,.35,.65,'r'],[4,.1,.6,'p']]]].map(([name,r],i)=>({id:'ex'+i,name,map:toMap(r.filter(x=>D[x[0]]).map(([j,a,b,m])=>({d:D[j],a:f(a),b:f(b),m})))}))};
 const list=()=>ex?EX():people;
 $('ex').onclick=()=>{ex=!ex;off.clear();drawGroup()};
-$('mode').innerHTML=[['any','In person or remote'],['p','In person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+$('mode').innerHTML=[['any','All available'],['p','Available in person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);drawGroup()};
 $('len').onchange=()=>drawGroup();
 let chipKey='';
