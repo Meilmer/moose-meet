@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moose Meet</title>
+<meta name="description" content="Find a time that works in person, remotely or both.">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--font:"Zilla Slab";--hw:700;--band:light-dark(#27485a,#16303e);--bi:#fff;--bg:light-dark(#fff,#1a1512);--ink:light-dark(#33231a,#f6ece4);--mute:light-dark(#6b574b,#c5b1a4);--line:light-dark(#dccfc6,#54433a);--panel:light-dark(#fff,#2a211c);--p:light-dark(#1f6b3f,#3f9d63);--r:light-dark(#f0862a,#ffb066);--any:light-dark(#6d3f1f,#e3a873);--plo:light-dark(#d3ebd9,#1f3d2a);--rlo:light-dark(#fde6cf,#4d3219);--alo:light-dark(#f0ddcb,#46321f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--font),system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:var(--hw);line-height:1.1;margin:0;overflow-wrap:anywhere}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}button:disabled{opacity:.4;cursor:default}
+button.lk{border:0;background:none;text-decoration:underline;padding-inline:4px;color:var(--mute)}
+input:not([type=checkbox]),select,textarea{min-height:46px;width:100%;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel)}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.mute{color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mid{justify-content:center;text-align:center}
+[aria-pressed=true],[aria-selected=true]{border-color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:var(--bi);display:flex;justify-content:center;align-items:flex-end;gap:clamp(5px,1.4vw,13px);padding:clamp(16px,3vw,22px) 14px}
+header h1{font-size:clamp(41px,12vw,84px);line-height:1;letter-spacing:-.015em;white-space:nowrap;margin-bottom:.025em}
+header svg{width:clamp(82px,22vw,148px);flex:none;display:block}
+.lg{fill:currentColor}.lg .g{fill:var(--band);stroke:var(--band);stroke-width:20;stroke-linejoin:round}.lg .l{fill:none;stroke:var(--band);stroke-width:9;stroke-linecap:round}.lg .k{fill:var(--band)}
+</style>
+<header><svg class="lg" viewBox="-66 118 470 526" aria-hidden="true"><path d="M258 440C264 439 281 438 292 434C303 430 313 424 322 416C331 408 340 391 344 386C344 390 343 403 341 410C339 417 333 424 334 426C335 428 342 426 348 422C354 418 368 404 372 400C370 405 357 426 360 428C363 430 387 413 392 410C388 415 379 433 370 442C361 451 349 458 338 462C327 466 314 467 304 466C294 465 284 462 276 458C268 454 261 443 258 440Z"/><path class="g" d="M176 404C183 405 204 409 216 412C228 415 241 415 250 420C259 425 264 432 272 440C280 448 288 461 298 470C308 479 321 488 330 496C339 504 348 511 354 520C360 529 365 539 366 548C367 557 366 566 362 574C358 582 351 589 344 593C337 597 326 600 318 599C310 598 304 594 298 590C292 586 290 577 284 572C278 567 270 561 262 558C254 555 242 553 234 554C226 555 220 562 212 566C204 570 195 575 186 576C177 577 168 575 160 570C152 565 145 560 140 548C135 536 130 518 130 500C130 482 130 456 138 440C146 424 170 410 176 404Z"/><path d="M200 404C192 400 168 386 150 380C132 374 110 370 90 370C70 370 49 374 32 382C15 390 1 403 -10 418C-21 433 -29 452 -36 472C-43 492 -47 519 -52 540C-57 561 -62 590 -64 600C-57 597 -36 586 -20 584C-4 582 15 583 30 588C45 593 61 603 72 612C83 621 92 635 96 640C97 635 100 619 104 610C108 601 115 586 118 586C121 586 123 608 124 612C127 609 135 601 140 594C145 587 144 579 152 570C160 561 182 568 190 540C198 512 198 427 200 404Z"/><path d="M176 404C183 405 204 409 216 412C228 415 241 415 250 420C259 425 264 432 272 440C280 448 288 461 298 470C308 479 321 488 330 496C339 504 348 511 354 520C360 529 365 539 366 548C367 557 366 566 362 574C358 582 351 589 344 593C337 597 326 600 318 599C310 598 304 594 298 590C292 586 290 577 284 572C278 567 270 561 262 558C254 555 242 553 234 554C226 555 220 562 212 566C204 570 195 575 186 576C177 577 168 575 160 570C152 565 145 560 140 548C135 536 130 518 130 500C130 482 130 456 138 440C146 424 170 410 176 404Z"/><path class="g" d="M84 200C87 202 96 212 100 212C104 212 107 206 106 198C105 190 98 168 96 162C98 165 105 178 108 180C111 182 113 181 115 176C117 171 118 154 118 150C119 154 123 169 126 174C129 179 135 183 138 182C141 181 142 176 143 168C144 160 146 141 146 136C147 142 150 164 154 172C158 180 163 185 168 186C173 187 178 184 182 178C186 172 187 161 191 152C195 143 204 127 206 122C205 129 203 153 202 165C201 177 200 186 201 194C202 202 206 209 210 212C214 215 218 216 222 213C226 210 226 203 234 192C242 181 266 153 273 145C270 152 258 176 253 188C248 200 244 210 242 220C240 230 240 242 241 250C242 258 246 266 249 270C252 274 254 276 260 273C266 270 269 263 282 254C295 245 330 226 340 220C334 226 312 247 302 258C292 269 285 277 280 286C275 295 272 306 271 313C270 320 272 327 276 331C280 335 288 337 298 335C308 333 321 327 338 320C355 313 390 297 400 292C396 297 384 312 374 322C364 332 351 342 340 349C329 356 317 360 306 363C295 366 284 366 276 370C268 374 264 376 260 386C256 396 261 423 254 430C247 437 224 430 218 430C218 422 222 398 220 384C218 370 214 356 208 344C202 332 195 324 184 314C173 304 157 296 144 284C131 272 118 258 108 244C98 230 88 207 84 200Z"/><path d="M84 200C87 202 96 212 100 212C104 212 107 206 106 198C105 190 98 168 96 162C98 165 105 178 108 180C111 182 113 181 115 176C117 171 118 154 118 150C119 154 123 169 126 174C129 179 135 183 138 182C141 181 142 176 143 168C144 160 146 141 146 136C147 142 150 164 154 172C158 180 163 185 168 186C173 187 178 184 182 178C186 172 187 161 191 152C195 143 204 127 206 122C205 129 203 153 202 165C201 177 200 186 201 194C202 202 206 209 210 212C214 215 218 216 222 213C226 210 226 203 234 192C242 181 266 153 273 145C270 152 258 176 253 188C248 200 244 210 242 220C240 230 240 242 241 250C242 258 246 266 249 270C252 274 254 276 260 273C266 270 269 263 282 254C295 245 330 226 340 220C334 226 312 247 302 258C292 269 285 277 280 286C275 295 272 306 271 313C270 320 272 327 276 331C280 335 288 337 298 335C308 333 321 327 338 320C355 313 390 297 400 292C396 297 384 312 374 322C364 332 351 342 340 349C329 356 317 360 306 363C295 366 284 366 276 370C268 374 264 376 260 386C256 396 261 423 254 430C247 437 224 430 218 430C218 422 222 398 220 384C218 370 214 356 208 344C202 332 195 324 184 314C173 304 157 296 144 284C131 272 118 258 108 244C98 230 88 207 84 200Z"/><path class="g" d="M104 352C110 353 130 352 142 356C154 360 168 368 178 376C188 384 201 396 204 404C207 412 204 421 198 424C192 427 177 427 166 422C155 417 140 408 130 396C120 384 108 359 104 352Z"/><path d="M104 352C110 353 130 352 142 356C154 360 168 368 178 376C188 384 201 396 204 404C207 412 204 421 198 424C192 427 177 427 166 422C155 417 140 408 130 396C120 384 108 359 104 352Z"/><path class="l" d="M152 462C138 490 138 518 154 542M300 566Q312 577 330 576"/><path class="k" d="M232 472q13-15 30-3-13 13-30 3Z"/><ellipse class="k" cx="342" cy="545" rx="7" ry="12" transform="rotate(-16 342 545)"/></svg><h1>Moose Meet</h1></header>
+
+<style>
+main{max-width:712px;margin:auto;padding:24px 16px 64px}
+#title{font-size:clamp(26px,5vw,34px);text-align:center}.sub{text-align:center;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.grid{display:grid;column-gap:4px;user-select:none;-webkit-user-select:none;padding-bottom:4px}
+.hd{font-weight:600;text-align:center;padding:4px 0 6px;line-height:1.2}.hd small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.tm{font-size:14px;color:var(--mute);text-align:right;padding-right:6px;line-height:1;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
+.c{min-height:0;height:22px;padding:0;border:0 solid var(--line);border-inline-width:2px;border-radius:0;background:var(--panel)}
+.c.h{border-top-width:2px}.c.z{border-bottom-width:2px}
+.c:focus-visible{outline-color:var(--ink);outline-offset:-3px}
+#gMine .c{touch-action:none;cursor:crosshair}
+.p{background:var(--p)!important}.r{background:var(--r)!important}.b{background:linear-gradient(90deg,var(--p) 50%,var(--r) 50%)!important}
+#gGroup .c.on{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg)}
+.gap{grid-column:1/-1;height:14px}
+.scroll{overflow-x:auto}
+.brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
+#shBox{display:grid;gap:8px;margin-top:14px;padding:16px;border:2px solid var(--line);border-radius:12px}
+</style>
+<main>
+<h2 id="title">Find a time that works</h2><p id="note" class="sub" hidden></p><p id="tzw" class="row mid" style="margin-top:10px" hidden><label for="tz" class="mute">Time zone</label><select id="tz" style="width:auto;max-width:100%"></select><button type="button" class="go" id="share">Share link</button></p>
+<div id="shBox" hidden><b id="shT" role="status"></b><input id="shU" readonly aria-label="Link to this poll"></div>
+<p id="load" role="status" class="sub" style="margin-top:20px">Loading…</p>
+<div class="tabs" role="tablist" id="tabs" hidden><button role="tab" data-t="mine">Your availability</button><button role="tab" id="tabGroup" data-t="group">Group availability</button></div>
+
+<section id="mine" hidden>
+<form id="who"><div class="cols"><label>Your name<input id="name" maxlength="40" required autocomplete="name"></label><label>Password (optional)<input id="pass" type="password" maxlength="72" autocomplete="off"></label></div>
+<div class="row"><button class="go" id="goB">Continue</button><b id="whoE" role="alert"></b></div><p class="mute">Been here before? Use the same name to change your times. Without a password, anyone with the link can edit your times. Don’t reuse a real password.</p></form>
+<div id="paint" hidden><p class="row" style="justify-content:space-between"><span>Filling in as <b id="meN"></b></span><button class="lk" id="sw" type="button">Switch person</button></p>
+<div class="brush row" id="brush" role="group" aria-label="Mark times as"></div>
+<p class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mute" id="hint">Click and drag over the times you’re available. They save as you go, and you can come back to change them.</span><b id="st" role="status"></b></p>
+<div class="scroll"><div class="grid" id="gMine" role="group" aria-label="Your availability"></div></div>
+</div>
+</section>
+
+<style>
+#legend{display:flex;align-items:center;gap:10px;margin:14px 0 8px}#legend div{flex:1;display:flex;height:22px;border:2px solid var(--line);border-radius:8px;overflow:hidden}#legend i{flex:1}
+#chips{margin-top:14px}#chips span{display:inline-flex}#chips button{border-radius:22px}#chips [aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+#chips .x{border:0;background:none;padding:4px;min-width:36px;color:var(--mute)}
+#best{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}#best button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#tip{position:fixed;z-index:9;width:max-content;max-width:min(280px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:15px;pointer-events:none;overflow-wrap:anywhere}
+</style>
+<section id="group" hidden>
+<div class="row mid" role="group" aria-label="How you want to meet" id="mode"></div>
+<div id="legend"><span id="lo"></span><div id="sw" aria-hidden="true"></div><span id="hi"></span></div>
+<div class="scroll"><div class="grid" id="gGroup" role="group" aria-label="Group availability"></div></div>
+<p id="none" class="sub" style="margin-top:14px" hidden><span id="noneT"></span> <button class="lk" id="ex" hidden>See an example heatmap</button></p>
+<div class="row mid" id="chips"></div>
+<div id="bw" style="margin-top:26px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Best times</h2><select id="len" aria-label="Meeting length" style="width:auto"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div><ul id="best"></ul></div>
+</section>
+<p class="row mid" style="margin-top:30px"><button class="lk" id="toSet" hidden>Edit poll</button></p>
+
+<style>
+form{display:grid;gap:18px}form label>input,form label>select{margin-top:4px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.pick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;user-select:none;-webkit-user-select:none}.pick button{padding:4px 0;touch-action:none}.pick button.o{color:var(--mute);border-color:transparent}.pick button.y{background:var(--any);border-color:var(--any);color:var(--bg)}#cH span{text-align:center;font-size:14px;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0}legend{padding:0}#err{font-weight:600}#err:empty{display:none}
+</style>
+<section id="set" hidden>
+<form id="form" style="margin-top:20px">
+<label>Event name<input id="fTitle" maxlength="80" required placeholder="Team meeting"></label>
+<label>Days<select id="fMode"><option value="week">Days of the week (repeating)</option><option value="dates">Specific dates</option></select></label>
+<fieldset id="wk"><legend>What days might work? Click and drag to select.</legend><div class="pick" id="wkd"></div></fieldset>
+<fieldset id="dt" hidden><legend>What dates might work? Click and drag to select.</legend><div class="row" style="justify-content:space-between;margin-block:8px"><button type="button" id="cPrev" aria-label="Previous month">‹</button><b id="cM" aria-live="polite"></b><button type="button" id="cNext" aria-label="Next month">›</button></div><div class="pick" id="cH" aria-hidden="true"></div><div class="pick" id="cal"></div></fieldset>
+<div class="cols"><label>From<select id="fFrom"></select></label><label>To<select id="fTo"></select></label><label>Time blocks<select id="fStep"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label></div>
+<label>Time zone<select id="fTz"></select></label>
+<p id="err" role="alert"></p>
+<div class="row"><button class="go" id="fSave">Create poll</button><button type="button" id="fBack" hidden>Cancel</button><button type="button" id="fNew" hidden>Start a new poll</button></div>
+<p class="mute" id="newNote" hidden>Saving keeps everyone’s answers. If you change the time zone, answers stay at the same clock times in the new zone.</p>
+</form>
+</section>
+</main>
+<script src="config.js"></script>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ATOM=15;
+const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+let pid=new URLSearchParams(location.search).get('p'),key0=null,edit=false,ev=null,people=[],off=new Set(),tab=null,brush='b',mode='any',sel=null,
+ draft={},ex=false,dirty=false,loadedRound=null,respReady=false,gridKey='',saving=false;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const clock=m=>{const h=Math.floor(m/60)%24,n=m%60;return (h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+(h<12?' am':' pm')};
+const local=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayName=d=>/^\d$/.test(d)?W[d]:local(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const tzName=t=>String(t||'').split('/').pop().replace(/_/g,' ');
+const key=(d,m)=>d+'_'+m;
+const FM={};const fm=z=>FM[z]??=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+const wall=(t,z)=>{const o={};for(const p of fm(z).formatToParts(t))o[p.type]=+p.value;return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)};
+const okTz=z=>{try{fm(z);return true}catch{return false}};
+const gmt=z=>{const n=Math.floor(Date.now()/6e4)*6e4,o=(wall(n,z)-n)/6e4,a=Math.abs(o);return'GMT'+(o<0?'-':'+')+Math.floor(a/60)+(a%60?':'+String(a%60).padStart(2,'0'):'')};
+const tzList=first=>{const top=[...new Set([...first,'America/Los_Angeles','America/Phoenix','America/Denver','America/Chicago','America/New_York','Europe/London','UTC'])].filter(okTz);let all=[];try{all=Intl.supportedValuesOf('timeZone')}catch{}
+ return'<optgroup label="Common">'+top.map(z=>`<option value="${esc(z)}">${esc(tzName(z))} (${gmt(z)})</option>`).join('')+'</optgroup><optgroup label="All time zones">'+all.filter(z=>!top.includes(z)).map(z=>`<option value="${esc(z)}">${esc(z.replace(/_/g,' '))}</option>`).join('')+'</optgroup>'};
+let viewTz=store.get('view-tz');if(typeof viewTz!=='string'||!okTz(viewTz))viewTz=myTz;
+/* a poll slot (its day and minute in the poll's zone) as the viewer's zone shows it */
+let conv={};
+function disp(d,m){const k=key(d,m);if(conv[k])return conv[k];const z=ev.tz||myTz;if(z===viewTz)return conv[k]={d,m};
+ let day;const wk=/^\d$/.test(d);if(wk){const t=new Date();day=new Date(t.getFullYear(),t.getMonth(),t.getDate()+(+d-t.getDay()+7)%7)}else day=local(d);
+ const w=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),0,m);let t=w;for(let i=0;i<2;i++)t+=w-wall(t,z);
+ const v=new Date(wall(t,viewTz));return conv[k]={d:wk?String(v.getUTCDay()):v.toISOString().slice(0,10),m:v.getUTCHours()*60+v.getUTCMinutes()}}
+const say=(d,m,len)=>{const x=disp(d,m);return dayName(x.d)+(len?`, ${clock(x.m)} to ${clock(x.m+len)}`:` ${clock(x.m)}`)};
+
+
+/* ranges <-> 15-minute atoms */
+function toMap(runs){const o={};for(const x of Array.isArray(runs)?runs:[]){if(!x||!/^[prb]$/.test(x.m)||!(x.b<=1440)||!(x.a>=0))continue;for(let m=+x.a;m<x.b;m+=ATOM)o[key(x.d,m)]=x.m}return o}
+function toRuns(map){const by={};for(const k in map){const i=k.lastIndexOf('_');(by[k.slice(0,i)]??=[]).push([+k.slice(i+1),map[k]])}
+ const out=[];for(const d in by){let c=null;for(const[m,v]of by[d].sort((a,b)=>a[0]-b[0])){if(c&&c.b===m&&c.m===v)c.b+=ATOM;else out.push(c={d,a:m,b:m+ATOM,m:v})}}return out}
+function val(map,d,a,len){let p=true,r=true,any=true;for(let m=a;m<a+len;m+=ATOM){const v=map[key(d,m)];if(!v)any=false;if(v!=='p'&&v!=='b')p=false;if(v!=='r'&&v!=='b')r=false}return{p,r,any,c:p&&r?'b':p?'p':r?'r':''}}
+const fits=v=>mode==='p'?v.p:mode==='r'?v.r:v.any;
+const shown=()=>people.filter(x=>!off.has(x.id));
+const times=()=>{const a=[];for(let m=ev.from;m+ev.step<=ev.to;m+=ev.step)a.push(m);return a};
+
+
+function setTab(t){tab=t;tip();for(const x of['mine','group','set'])$(x).hidden=x!==t;$('tabs').hidden=$('tzw').hidden=t==='set'||!ev;if(t==='set')$('shBox').hidden=true;$('toSet').hidden=t==='set'||!edit||!ev;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);if(t==='group')drawGroup();if(t==='set')fillForm()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+const link=()=>location.origin+location.pathname+'?p='+pid;
+$('share').onclick=async()=>{$('shBox').hidden=false;$('shU').value=link();try{await navigator.clipboard.writeText(link());$('shT').textContent='Link copied'}catch{$('shT').textContent='Copy this link';$('shU').focus();$('shU').select()}};
+$('toSet').onclick=()=>setTab('set');
+
+/* grids */
+function build(g){const at={},R=new Set(),C=new Set();for(const d of ev.days)for(const m of times()){const x=disp(d,m);at[key(x.d,x.m)]=[d,m];R.add(x.m);C.add(x.d)}
+ const rows=[...R].sort((a,b)=>a-b),D=[...C].sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),st=ev.step;
+ g.style.gridTemplateColumns=`54px repeat(${D.length},minmax(${D.length>7?58:36}px,1fr))`;let first=true;
+ g.innerHTML='<div class="tm"></div>'+D.map(d=>{if(/^\d$/.test(d))return`<div class="hd">${W[d].slice(0,3)}</div>`;const x=local(d);return`<div class="hd">${esc(x.toLocaleDateString(undefined,{weekday:'short'}))}<small>${esc(x.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</small></div>`}).join('')
+ +rows.map((m,i)=>{const gap=i&&m-rows[i-1]>st,hr=m%60<st;return(gap?'<div class="gap"></div>':'')+`<div class="tm">${hr||!i||gap?clock(m):''}</div>`+D.map((d,j)=>{const p=at[key(d,m)];if(!p)return'<span></span>';
+  const k='c'+(hr||!at[key(d,m-st)]?' h':'')+(at[key(d,m+st)]?'':' z'),t=first?0:-1;first=false;return`<button type="button" class="${k}" data-k="${k}" data-d="${esc(p[0])}" data-m="${p[1]}" data-i="${i}" data-j="${j}" tabindex="${t}"></button>`}).join('')}).join('')}
+const cells=g=>g.querySelectorAll('.c');
+const at=c=>({d:c.dataset.d,m:+c.dataset.m});
+for(const g of[$('gMine'),$('gGroup')])g.addEventListener('keydown',e=>{const c=e.target.closest('.c'),v={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!c||!v)return;e.preventDefault();
+ const n=g.querySelector(`[data-i="${+c.dataset.i+v[0]}"][data-j="${+c.dataset.j+v[1]}"]`);if(n){c.tabIndex=-1;n.tabIndex=0;n.focus()}});
+
+/* your times */
+const L={p:'In person',r:'Remote',b:'Either'};
+$('brush').innerHTML=[['b','Either'],['p','In person only'],['r','Remote only'],['','Erase']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===brush}"><i class="${k}"></i>${t}</button>`).join('');
+$('brush').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=b.dataset.k;for(const x of $('brush').children)x.setAttribute('aria-pressed',x===b)};
+function drawMine(box){for(const c of cells($('gMine'))){const{d,m}=at(c);let v=val(draft,d,m,ev.step).c;if(box&&inBox(c,box))v=brush;
+ const cl=c.dataset.k+(v?' '+v:'');if(c.className!==cl)c.className=cl;c.setAttribute('aria-label',`${say(d,m)}, ${L[v]||'not available'}`)}}
+const inBox=(c,[a,b])=>{const i=+c.dataset.i,j=+c.dataset.j;return i>=Math.min(a.i,b.i)&&i<=Math.max(a.i,b.i)&&j>=Math.min(a.j,b.j)&&j<=Math.max(a.j,b.j)};
+const pos=c=>({i:+c.dataset.i,j:+c.dataset.j});let box=null;
+function paint(bx){for(const c of cells($('gMine')))if(inBox(c,bx)){const{d,m}=at(c);for(let x=m;x<m+ev.step;x+=ATOM)if(brush)draft[key(d,x)]=brush;else delete draft[key(d,x)]}touched();drawMine()}
+$('gMine').addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c||e.button)return;box=[pos(c),pos(c)];drawMine(box)});
+addEventListener('pointermove',e=>{if(!box)return;const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#gMine .c');if(c){box[1]=pos(c);drawMine(box)}});
+addEventListener('pointerup',()=>{if(box){const b=box;box=null;paint(b)}});addEventListener('pointercancel',()=>{if(box){box=null;drawMine()}});
+$('gMine').addEventListener('click',e=>{if(e.detail===0){const c=e.target.closest('.c');if(c)paint([pos(c),pos(c)])}});
+
+let who=null,timer=0;
+function status(t){$('st').textContent=t}
+function drawWho(){$('who').hidden=!!who;$('paint').hidden=!who;if(who)$('meN').textContent=who.name}
+function enter(r,token){who={name:r.name,token};store.set('mm-me-'+pid,{token});draft=toMap(r.runs);dirty=false;status('');drawWho();drawMine()}
+$('who').onsubmit=async e=>{e.preventDefault();$('whoE').textContent='';$('goB').disabled=true;
+ try{const r=await rpc('sign_in',{pid,person:$('name').value,pass:$('pass').value});if(r.ok){enter(r,r.token);$('pass').value=''}else $('whoE').textContent='That name is taken here, and the password doesn’t match.'}
+ catch{$('whoE').textContent='Couldn’t connect. Try again.'}$('goB').disabled=false};
+$('sw').onclick=async()=>{clearTimeout(timer);await save();if(dirty)return;who=null;draft={};store.del('mm-me-'+pid);$('name').value='';drawWho();$('name').focus()};
+function touched(){dirty=true;status('Saving…');clearTimeout(timer);timer=setTimeout(save,600)}
+async function save(){if(saving||!dirty||!who)return;saving=true;const body=toRuns(draft),me=who;let ok=false,gone=false;
+ try{ok=await rpc('save_times',{pid,tok:me.token,times:body},true);gone=!ok}catch{}
+ saving=false;if(who!==me)return;if(gone){who=null;store.del('mm-me-'+pid);drawWho();$('whoE').textContent='The organizer removed this name. Enter it again to start over.';return}
+ if(!ok){status('Not saved. Trying again…');clearTimeout(timer);timer=setTimeout(save,5000);return}
+ if(JSON.stringify(toRuns(draft))===JSON.stringify(body)){dirty=false;status('Saved');load()}else save()}
+
+/* group */
+const EX=()=>{const D=ev.days,T=ev.to-ev.from,f=x=>ev.from+Math.round(x*T/ev.step)*ev.step;return[['Ana',[[0,.1,.5,'b'],[1,.2,.8,'p'],[2,0,.4,'r'],[3,.3,.7,'b'],[4,.5,1,'r']]],['Ben',[[0,.25,.75,'r'],[1,.3,.7,'b'],[3,.2,.6,'p'],[4,.4,.9,'b']]],['Chloe',[[1,.1,.6,'p'],[2,.2,.7,'r'],[3,.4,.9,'b']]],['Dev',[[0,0,.4,'p'],[1,.4,1,'b'],[2,.3,.6,'b'],[3,.35,.65,'r'],[4,.1,.6,'p']]]].map(([name,r],i)=>({id:'ex'+i,name,map:toMap(r.filter(x=>D[x[0]]).map(([j,a,b,m])=>({d:D[j],a:f(a),b:f(b),m})))}))};
+const list=()=>ex?EX():people;
+$('ex').onclick=()=>{ex=!ex;off.clear();drawGroup()};
+$('mode').innerHTML=[['any','Either way'],['p','In person'],['r','Remote']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);drawGroup()};
+$('len').onchange=()=>drawGroup();
+let chipKey='',asking=null;
+function chips(P){const k=JSON.stringify([P.map(p=>[p.id,p.name]),[...off],edit,asking,ex]);if(k===chipKey)return;chipKey=k;const f=document.activeElement?.dataset?.f;
+ $('chips').innerHTML=P.map((p,i)=>`<span><button type="button" data-f="t${i}" aria-pressed="${!off.has(p.id)}">${esc(p.name)}</button>${edit&&!ex?`<button type="button" class="x" data-f="x${i}" aria-label="Remove ${esc(p.name)}">${asking===p.id?'Remove?':'×'}</button>`:''}</span>`).join('');
+ if(f)$('chips').querySelector(`[data-f="${f}"]`)?.focus()}
+$('chips').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f)return;const p=list()[+f.slice(1)];
+ if(f[0]==='t')off.has(p.id)?off.delete(p.id):off.add(p.id);
+ else if(asking!==p.id)asking=p.id;else{asking=null;try{await rpc('remove_person',{pid,k:key0,person:p.id});await load()}catch{}}
+ drawGroup()};
+const heat=f=>f?`color-mix(in oklab,var(--${mode}) ${Math.round(f*100)}%,var(--${mode[0]}lo))`:'var(--panel)';
+const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','Either'],['p','In person'],['r','Remote'],['','Can’t make it']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k].join(', ')])};
+let tipEl=null;
+function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<b>${esc(say(s.d,s.m,s.len))}</b>`+whoAt(s).map(([a,b])=>`<div>${a}: ${esc(b)}</div>`).join('');document.body.append(t);
+ const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';t.style.top=(r.top-h-8>0?r.top-h-8:r.bottom+8)+'px'}
+const gg=$('gGroup'),show=e=>{const c=e.target.closest('.c');if(c&&list().length)tip(c,{...at(c),len:ev.step})};
+gg.addEventListener('pointerover',show);gg.addEventListener('click',show);gg.addEventListener('focusin',show);gg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip()});gg.addEventListener('focusout',()=>tip());
+addEventListener('scroll',()=>tip(),{passive:true,capture:true});addEventListener('pointerdown',e=>{if(!e.target.closest('#gGroup,#best'))tip()});addEventListener('keydown',e=>{if(e.key==='Escape')tip()});
+function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}const P=list();chips(P);const S=P.filter(x=>!off.has(x.id)),n=S.length;
+ $('none').hidden=!ex&&people.length>1;$('noneT').textContent=ex?'These are made-up people.':people.length?'Only one person has answered so far.':'No one has answered yet.';$('ex').hidden=!edit;$('ex').textContent=ex?'Back to your poll':'See an example heatmap';
+ $('legend').hidden=$('bw').hidden=!P.length;$('lo').textContent='0/'+n;$('hi').textContent=n+'/'+n+' available';$('sw').innerHTML=Array.from({length:n+1},(_,i)=>`<i style="background:${heat(n?i/n:0)}"></i>`).join('');
+ for(const c of cells(gg)){const{d,m}=at(c),k=S.filter(x=>fits(val(x.map,d,m,ev.step))).length;c.style.background=heat(n?k/n:0);c.dataset.n=k;
+  c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);c.classList.toggle('on',!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m)}
+ const len=+$('len').value,all=[];
+ for(const d of ev.days)for(let m=ev.from;m+len<=ev.to;m+=ev.step){const v=S.map(x=>val(x.map,d,m,len)).filter(fits);if(v.length)all.push({d,m,k:v.length,p:v.filter(x=>x.p).length,o:ev.days.indexOf(d)})}
+ all.sort((a,b)=>b.k-a.k||b.p-a.p||a.o-b.o||a.m-b.m);const top=[];for(const x of all){if(top.length>2)break;if(!top.some(t=>t.d===x.d&&Math.abs(t.m-x.m)<len))top.push(x)}
+ $('best').innerHTML=top.map(x=>`<li><button type="button" data-d="${esc(x.d)}" data-m="${x.m}"><span>${esc(say(x.d,x.m,len))}</span><b>${x.k}/${n}</b></button></li>`).join('')||'<li class="mute">No time that long works for anyone shown.</li>'}
+$('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m}=b.dataset;sel={d,m:+m,len:+$('len').value};drawGroup();tip($('best').querySelector(`[data-d="${d}"][data-m="${m}"]`),sel)};
+
+/* settings */
+$('wkd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-v="${d}">${W[d].slice(0,3)}</button>`).join('');
+$('cH').innerHTML=W.map(w=>`<span>${w.slice(0,3)}</span>`).join('');
+const wkSet=new Set(),dtSet=new Set();let cm=new Date();cm.setDate(1);
+const mark=(el,set)=>{for(const b of el.children){const y=set.has(b.dataset.v);b.classList.toggle('y',y);b.setAttribute('aria-pressed',y)}};
+function cal(){$('cM').textContent=cm.toLocaleDateString(undefined,{month:'long',year:'numeric'});const d=new Date(cm),t=iso(new Date());d.setDate(1-d.getDay());let h='';
+ for(let i=0;i<42;i++){const v=iso(d);h+=`<button type="button" data-v="${v}" class="${d.getMonth()!==cm.getMonth()?'o':''}" aria-label="${esc(d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}"${v<t&&!dtSet.has(v)?' disabled':''}>${d.getDate()}</button>`;d.setDate(d.getDate()+1)}$('cal').innerHTML=h;mark($('cal'),dtSet)}
+$('cPrev').onclick=()=>{cm.setMonth(cm.getMonth()-1);cal()};$('cNext').onclick=()=>{cm.setMonth(cm.getMonth()+1);cal()};
+for(const[el,set]of[[$('wkd'),wkSet],[$('cal'),dtSet]]){let a=-1,add=true,base=null;const idx=b=>[...el.children].indexOf(b);
+ const go=z=>{set.clear();for(const v of base)set.add(v);const[r1,r2]=[a/7|0,z/7|0].sort((x,y)=>x-y),[c1,c2]=[a%7,z%7].sort((x,y)=>x-y);[...el.children].forEach((b,i)=>{const r=i/7|0,c=i%7;if(!b.disabled&&r>=r1&&r<=r2&&c>=c1&&c<=c2)add?set.add(b.dataset.v):set.delete(b.dataset.v)});mark(el,set)};
+ el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||e.button)return;a=idx(b);add=!set.has(b.dataset.v);base=[...set];go(a)});
+ addEventListener('pointermove',e=>{if(a<0)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('button');if(b&&b.parentNode===el)go(idx(b))});
+ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{a=-1});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0){const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);mark(el,set)}})}
+const hrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option value="${(a+i)*60}">${a+i===24?'Midnight':clock((a+i)*60)}</option>`).join('');
+$('fFrom').innerHTML=hrs(0,23);$('fTo').innerHTML=hrs(1,24);
+const modeUI=()=>{$('wk').hidden=$('fMode').value!=='week';$('dt').hidden=!$('wk').hidden};$('fMode').onchange=modeUI;
+let formFor=null;
+function fillForm(){const k=ev?JSON.stringify(ev):'new';if(formFor===k)return;formFor=k;const e=ev||{title:'',note:'',mode:'week',days:['1','2','3','4','5'],from:540,to:1020,step:30};
+ $('fTitle').value=e.title;$('fMode').value=e.mode;wkSet.clear();dtSet.clear();for(const d of e.mode==='week'?e.days:['1','2','3','4','5'])wkSet.add(d);if(e.mode==='dates')for(const d of e.days)dtSet.add(d);mark($('wkd'),wkSet);cm=e.mode==='dates'?local(e.days[0]):new Date();cm.setDate(1);cal();
+ $('fFrom').value=e.from;$('fTo').value=e.to;$('fStep').value=e.step;$('fTz').innerHTML=tzList([e.tz||myTz,myTz]);$('fTz').value=e.tz||myTz;$('fSave').textContent=ev?'Save changes':'Create poll';
+ $('fBack').hidden=$('fNew').hidden=$('newNote').hidden=!ev;modeUI()}
+async function savePoll(fresh){const M=$('fMode').value;let days=[];$('err').textContent='';const bad=t=>{$('err').textContent=t};
+ if(!$('fTitle').value.trim())return bad('Give your event a name.');
+ if(M==='week')days=['1','2','3','4','5','6','0'].filter(d=>wkSet.has(d));
+ else{days=[...dtSet].sort();if(days.length>14)return bad('Choose 14 dates or fewer.')}
+ if(!days.length)return bad('Choose at least one day.');const from=+$('fFrom').value,to=+$('fTo').value;if(to<=from)return bad('The end time must be after the start time.');
+ const body={title:$('fTitle').value.trim(),mode:M,days,from,to,step:+$('fStep').value,tz:$('fTz').value||myTz};
+ $('fSave').disabled=true;try{if(ev){if(!await rpc('update_poll',{pid,k:key0,b:body}))throw 0;await load();setTab('mine')}
+ else{const r=await rpc('create_poll',{b:body});store.set('mm-key-'+r.id,r.key);pid=r.id;key0=r.key;edit=true;history.pushState(null,'','?p='+pid);await load();setTab('mine');$('share').click()}}catch{bad('Couldn’t save the poll. Try again.')}$('fSave').disabled=false}
+$('form').onsubmit=e=>{e.preventDefault();savePoll(!ev)};
+$('fNew').onclick=()=>{location.href=location.pathname};
+$('fBack').onclick=()=>{formFor=null;setTab('mine')};
+/* data */
+const C=window.MOOSE||{};
+async function rpc(fn,args,keepalive){const r=await fetch(C.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:!!keepalive&&JSON.stringify(args).length<60000,headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw Error(r.status);return r.json()}
+let last='';
+async function load(){const r=await rpc('get_poll',{pid});if(!r)return false;const k=JSON.stringify(r);if(k===last)return true;last=k;people=r.people.map(x=>({id:x.id,name:x.name,map:toMap(x.runs)}));applyEvent(r.poll);return true}
+function drawTz(){const k=ev.tz+viewTz;if($('tz').dataset.k!==k){$('tz').dataset.k=k;$('tz').innerHTML=tzList([viewTz,myTz,ev.tz||myTz])}$('tz').value=viewTz}
+$('tz').onchange=()=>{viewTz=$('tz').value;store.set('view-tz',viewTz);if(ev)regrid()};
+function regrid(){tip();const k=JSON.stringify([ev.days,ev.from,ev.to,ev.step,ev.tz,viewTz]);if(k===gridKey)return;gridKey=k;conv={};build($('gMine'));build(gg);drawMine();if(tab==='group')drawGroup()}
+function applyEvent(d){ev={...d,days:d.days.map(String)};$('load').hidden=true;$('title').textContent=ev.title;document.title=ev.title+' · Moose Meet';drawTz();regrid();
+ $('tabGroup').textContent='Group availability'+(people.length?` (${people.length})`:'');if(!tab||tab==='set'&&!edit)setTab('mine');else if(tab==='group')drawGroup()}
+addEventListener('popstate',()=>location.reload());
+addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);save()}else if(ev)load().catch(()=>{})});
+setInterval(()=>{if(ev&&!document.hidden)load().catch(()=>{})},15000);
+(async()=>{const say=t=>{$('load').hidden=false;$('load').textContent=t};drawWho();
+ if(!C.url||!C.key)return say('Almost ready. Add your Supabase details to config.js to turn this on.');
+ if(!pid){$('load').hidden=true;return setTab('set')}
+ key0=store.get('mm-key-'+pid);edit=!!key0;
+ try{if(!await load())return say('This poll doesn’t exist. Check the link, or ask for a new one.')}catch{return say('Couldn’t reach the poll. Check your connection and reload the page.')}
+ const me=store.get('mm-me-'+pid);if(me?.token)try{const r=await rpc('resume',{pid,tok:me.token});if(r)enter(r,me.token)}catch{}})();
+}</script>
+</body></html>
