@@ -238,12 +238,15 @@ function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}
   c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);const on=!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m;c.classList.toggle('on',on);c.classList.toggle('o1',on&&m<=sel.m);c.classList.toggle('oz',on&&m+ev.step>=sel.m+sel.len)}
  drawBest(S,n);fit(gg)}
 const hm=m=>clock(m).replace(' ','');
-/* every stretch of each day when at least this many people are free */
+/* ranges where the same people, at least this many, are free from start to finish: the longest first, then whatever is left on each side */
+function split(F,want){const out=[],todo=[[0,F.length]];while(todo.length){const[lo,hi]=todo.pop();let best=null;
+  for(let i=lo;i<hi;i++){let who=F[i].w,j=i+1;if(who.length<want)continue;for(;j<hi&&F[j].d===F[i].d&&F[j].m===F[j-1].m+ev.step&&F[j].at===F[j-1].at+ev.step;j++){const n=who.filter(x=>F[j].w.includes(x));if(n.length<want)break;who=n}if(!best||j-i>best[1]-best[0])best=[i,j]}
+  if(best){out.push({d:F[best[0]].d,m:F[best[0]].m,at:F[best[0]].at,len:(best[1]-best[0])*ev.step});todo.push([lo,best[0]],[best[1],hi])}}return out.sort((a,b)=>a.at-b.at)}
 function drawBest(S,n){if(!n){$('best').innerHTML='';return}const st=ev.step,days={};let most=0;
- for(const d of ev.days)for(const m of times()){const k=S.filter(x=>fits(val(x.map,d,m,st))).length,v=disp(d,m);if(k>most)most=k;(days[v.d]??=[]).push({d,m,k,at:v.m})}
+ for(const d of ev.days)for(const m of times()){const w=S.filter(x=>fits(val(x.map,d,m,st))),k=w.length,v=disp(d,m);if(k>most)most=k;(days[v.d]??=[]).push({d,m,w,at:v.m})}
  const want=need?Math.min(need,n):Math.max(1,most),nd=$('nd');nd.max=n;nd.value=want;nd.disabled=n<2;nd.style.accentColor=`var(--${mode})`;$('ndT').textContent=(want===n?`${n}/${n} available`:`At least ${want}/${n} available`)+(mode==='p'?' in person':'');nd.setAttribute('aria-valuetext',`${want} of ${n} or more available`);
  const order=Object.keys(days).sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),cards=[];
- for(const day of order){const out=[];let c=null;for(const x of days[day].sort((a,b)=>a.at-b.at)){if(x.k<want){c=null;continue}if(c&&c.d===x.d&&c.m+c.len===x.m&&c.at+c.len===x.at)c.len+=st;else out.push(c={d:x.d,m:x.m,at:x.at,len:st})}
+ for(const day of order){const out=split(days[day].sort((a,b)=>a.at-b.at),want);
   if(out.length)cards.push(`<section><h3>${esc(/^\d$/.test(day)?W[day]:local(day).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</h3>${out.map(r=>`<button type="button" data-d="${esc(r.d)}" data-m="${r.m}" data-l="${r.len}" aria-pressed="${!!sel&&sel.d===r.d&&sel.m===r.m&&sel.len===r.len}">${hm(r.at)} - ${hm(r.at+r.len)}</button>`).join('')}</section>`)}
  $('best').innerHTML=cards.join('');$('bestN').hidden=!!cards.length;$('bestN').textContent=most?`No time works for ${want===n&&n>1?'all '+n:want+' people'}${mode==='p'?' in person':''}. The most is ${most}/${n}. Move the slider down to see when.`:'No one shown is free at any time.'}
 $('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m,l}=b.dataset;sel={d,m:+m,len:+l};drawGroup();const x=$('best').querySelector('[aria-pressed=true]');x?.focus();tip(x,sel)};
