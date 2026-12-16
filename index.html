@@ -45,7 +45,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 .c:focus-visible{outline-color:var(--ink);outline-offset:-3px}
 #gMine .c{touch-action:none;cursor:crosshair}
 .p{background:var(--p)!important}.r{background:var(--r)!important}.b{background:var(--p)!important}
-#gGroup .c.on{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg)}
+#gGroup .on{--s:var(--ink);box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s)}#gGroup .on.o1{box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s),inset 0 3px var(--s)}#gGroup .on.oz{box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s),inset 0 -3px var(--s)}#gGroup .on.o1.oz{box-shadow:inset 0 0 0 3px var(--s)}#gGroup .on{border-inline-color:var(--ink)}
 .gap{grid-column:1/-1;height:14px}
 .scroll{overflow-x:auto}
 .brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
@@ -74,7 +74,10 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 @media(max-width:600px){#mode{display:grid;grid-template-columns:repeat(2,1fr)}#mode button{padding-inline:4px}}
 #chips{margin-top:8px}#chips span{display:inline-flex}#chips button{border-radius:22px;min-height:40px;padding:4px 14px;font-size:16px}#chips{gap:6px}#chips [aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 
-#best{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}#best button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#bw{margin-top:26px}#bw h2{font-size:22px}#need{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}#ndT{font-weight:600}
+#nd{display:block;margin:0 0 8px;min-height:44px;padding:0;border:0;background:none;accent-color:var(--any);cursor:pointer}
+#best{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px;align-items:start}#best section{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 6px 6px}#best h3{font-size:17px;margin:0 8px 2px}#best button{display:block;width:100%;min-height:38px;padding:4px 8px;border:0;border-radius:8px;background:none;text-align:left}#best button:hover,#best [aria-pressed=true]{background:color-mix(in srgb,var(--any) 16%,var(--panel))}
+@media(pointer:coarse){#best button{min-height:44px}}@media(max-width:600px){#best{grid-template-columns:1fr 1fr}}
 #tip{position:fixed;z-index:9;min-width:170px;max-width:min(320px,92vw);background:var(--ink);color:var(--bg);padding:12px 16px 14px;border-radius:12px;pointer-events:none;overflow-wrap:anywhere;box-shadow:0 6px 24px #0005}
 #tip h3{font-size:13px;font-weight:400;line-height:1.2;margin:10px 0 1px;opacity:.72}#tip h3:first-child{margin-top:0}#tip ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:600;line-height:1.3}#tip ul.two{columns:2;column-gap:18px}#tip .no{font-weight:400;text-decoration:line-through;opacity:.7}
 @media(max-width:600px){#tip{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:none;max-height:60vh;overflow:hidden}#tip ul{display:flex;flex-wrap:wrap;gap:0 16px;columns:auto!important}}
@@ -85,7 +88,9 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 <div class="scroll"><div class="grid" id="gGroup" role="group" aria-label="Group availability"></div></div>
 <p id="none" class="sub" style="margin-top:14px" hidden><span id="noneT"></span> <button class="lk" id="ex" hidden>See an example heatmap</button></p>
 <div class="row mid" id="chips"></div>
-<div id="bw" style="margin-top:26px"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Best times</h2><select id="len" aria-label="Meeting length" style="width:auto"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div><ul id="best"></ul></div>
+<div id="bw"><div id="need"><h2>Best times</h2><output id="ndT" for="nd"></output></div>
+<input type="range" id="nd" min="1" max="1" step="1" aria-label="How many people need to be available">
+<p id="bestN" class="mute" role="status" hidden></p><div id="best"></div></div>
 </section>
 <p class="row mid" style="margin-top:30px"><button class="lk" id="toSet" hidden>Edit poll</button></p>
 
@@ -206,7 +211,7 @@ const list=()=>ex?EX():people;
 $('ex').onclick=()=>{ex=!ex;off.clear();drawGroup()};
 $('mode').innerHTML=[['any','Any availability'],['p','In person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);drawGroup()};
-$('len').onchange=()=>drawGroup();
+let need=0;$('nd').oninput=()=>{need=+$('nd').value;sel=null;tip();drawGroup()};
 let chipKey='';
 function chips(P){const k=JSON.stringify([P.map(p=>[p.id,p.name]),[...off],ex]);if(k===chipKey)return;chipKey=k;const f=document.activeElement?.dataset?.f;
  $('chips').innerHTML=P.map((p,i)=>`<span><button type="button" data-f="t${i}" aria-pressed="${!off.has(p.id)}">${esc(p.name)}</button></span>`).join('');
@@ -215,7 +220,7 @@ $('chips').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f
  off.has(p.id)?off.delete(p.id):off.add(p.id);
  drawGroup()};
 const heat=f=>f?`color-mix(in oklab,var(--${mode}) ${Math.round(f*100)}%,var(--${mode[0]}lo))`:'var(--panel)';
-const whoAt=s=>{const g={b:[],p:[],r:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);g[v.c||(v.any?'b':'')].push(x.name)}return[['b','In person'],['r','Remote'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
+const whoAt=s=>{const g={b:[],p:[],r:[],h:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);let part=false;if(!v.any)for(let m=s.m;m<s.m+s.len;m+=ATOM)if(x.map[key(s.d,m)])part=true;g[v.c||(v.any?'r':part?'h':'')].push(x.name)}return[['b','In person'],['r','Remote'],['h','Free for part of it'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
 let tipEl=null;
 function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<h3>${esc(say(s.d,s.m,s.len))}</h3>`+whoAt(s).map(([a,b,no])=>`<h3>${a}</h3><ul class="${no?'no ':''}${b.length>6?'two':''}">${b.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('');document.body.append(t);
  const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;const side=r.width<innerWidth*.5,rt=r.right+10+w<innerWidth-8;t.style.left=(side?(rt?r.right+10:Math.max(8,r.left-w-10)):Math.max(8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,Math.min(innerHeight-h-8,side?r.top+r.height/2-h/2:r.top-h-8))+'px'}
@@ -230,12 +235,18 @@ function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}
  $('none').hidden=!ex&&people.length>1;$('noneT').textContent=ex?'These are made-up people.':people.length?'Only one person has answered so far.':'No one has answered yet.';$('ex').hidden=!edit;$('ex').textContent=ex?'Back to your poll':'See an example heatmap';
  $('legend').hidden=$('bw').hidden=!P.length;$('lo').textContent='0/'+n;$('hi').textContent=n+'/'+n+' available';$('sw').innerHTML=Array.from({length:n+1},(_,i)=>`<i style="background:${heat(n?i/n:0)}"></i>`).join('');
  for(const c of cells(gg)){const{d,m}=at(c),k=S.filter(x=>fits(val(x.map,d,m,ev.step))).length;c.style.background=heat(n?k/n:0);c.dataset.n=k;
-  c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);c.classList.toggle('on',!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m)}
- const len=+$('len').value,all=[];
- for(const d of ev.days)for(let m=ev.from;m+len<=ev.to;m+=ev.step){const v=S.map(x=>val(x.map,d,m,len)).filter(fits);if(v.length)all.push({d,m,k:v.length,p:v.filter(x=>x.p).length,o:ev.days.indexOf(d)})}
- all.sort((a,b)=>b.k-a.k||b.p-a.p||a.o-b.o||a.m-b.m);const top=[];for(const x of all){if(top.length>2)break;if(!top.some(t=>t.d===x.d&&Math.abs(t.m-x.m)<len))top.push(x)}
- $('best').innerHTML=top.map(x=>`<li><button type="button" data-d="${esc(x.d)}" data-m="${x.m}"><span>${esc(say(x.d,x.m,len))}</span><b>${x.k}/${n}</b></button></li>`).join('')||'<li class="mute">No time that long works for anyone shown.</li>';fit(gg)}
-$('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m}=b.dataset;sel={d,m:+m,len:+$('len').value};drawGroup();tip($('best').querySelector(`[data-d="${d}"][data-m="${m}"]`),sel)};
+  c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);const on=!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m;c.classList.toggle('on',on);c.classList.toggle('o1',on&&m<=sel.m);c.classList.toggle('oz',on&&m+ev.step>=sel.m+sel.len)}
+ drawBest(S,n);fit(gg)}
+const hm=m=>clock(m).replace(' ','');
+/* every stretch of each day when at least this many people are free */
+function drawBest(S,n){if(!n){$('best').innerHTML='';return}const st=ev.step,days={};let most=0;
+ for(const d of ev.days)for(const m of times()){const k=S.filter(x=>fits(val(x.map,d,m,st))).length,v=disp(d,m);if(k>most)most=k;(days[v.d]??=[]).push({d,m,k,at:v.m})}
+ const want=need?Math.min(need,n):Math.max(1,most),nd=$('nd');nd.max=n;nd.value=want;nd.disabled=n<2;nd.style.accentColor=`var(--${mode})`;$('ndT').textContent=(want===n?`${n}/${n} available`:`At least ${want}/${n} available`)+(mode==='p'?' in person':'');nd.setAttribute('aria-valuetext',`${want} of ${n} or more available`);
+ const order=Object.keys(days).sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),cards=[];
+ for(const day of order){const out=[];let c=null;for(const x of days[day].sort((a,b)=>a.at-b.at)){if(x.k<want){c=null;continue}if(c&&c.d===x.d&&c.m+c.len===x.m&&c.at+c.len===x.at)c.len+=st;else out.push(c={d:x.d,m:x.m,at:x.at,len:st})}
+  if(out.length)cards.push(`<section><h3>${esc(/^\d$/.test(day)?W[day]:local(day).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</h3>${out.map(r=>`<button type="button" data-d="${esc(r.d)}" data-m="${r.m}" data-l="${r.len}" aria-pressed="${!!sel&&sel.d===r.d&&sel.m===r.m&&sel.len===r.len}">${hm(r.at)} - ${hm(r.at+r.len)}</button>`).join('')}</section>`)}
+ $('best').innerHTML=cards.join('');$('bestN').hidden=!!cards.length;$('bestN').textContent=most?`No time works for ${want===n&&n>1?'all '+n:want+' people'}${mode==='p'?' in person':''}. The most is ${most}/${n}. Move the slider down to see when.`:'No one shown is free at any time.'}
+$('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m,l}=b.dataset;sel={d,m:+m,len:+l};drawGroup();const x=$('best').querySelector('[aria-pressed=true]');x?.focus();tip(x,sel)};
 
 /* settings */
 $('wkd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-v="${d}">${W[d].slice(0,3)}</button>`).join('');
