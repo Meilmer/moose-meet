@@ -76,7 +76,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 
 #bw{margin-top:26px}#bw h2{font-size:22px}#need{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}#ndT{font-weight:600}
 #nd{display:block;margin:0 0 8px;min-height:44px;padding:0;border:0;background:none;accent-color:var(--any);cursor:pointer}
-#best{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr));gap:10px;align-items:start}#best section{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 6px 6px}#best h3{font-size:17px;margin:0 8px 2px}#best button{white-space:nowrap;display:block;width:100%;min-height:38px;padding:4px 8px;border:0;border-radius:8px;background:none;text-align:left}#best button:hover,#best [aria-pressed=true]{background:color-mix(in srgb,var(--any) 16%,var(--panel))}
+#best{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(172px,100%),1fr));gap:10px;align-items:start}#rpW{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:-4px 0 10px;cursor:pointer}#rp{appearance:none;flex:none;width:46px;height:26px;margin:0;border:2px solid var(--line);border-radius:13px;background:var(--panel);cursor:pointer;transition:background .15s}#rp::before{content:'';display:block;width:16px;height:16px;margin:3px;border-radius:50%;background:var(--mute);transition:transform .15s}#rp:checked{background:var(--any);border-color:var(--any)}#rp:checked::before{background:var(--bg);transform:translateX(20px)}#best section p{font-size:14px;line-height:1.3;color:var(--mute);margin:0 8px 4px}#best section{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 6px 6px}#best h3{font-size:17px;margin:0 8px 2px}#best button{white-space:nowrap;display:block;width:100%;min-height:38px;padding:4px 8px;border:0;border-radius:8px;background:none;text-align:left}#best button:hover,#best [aria-pressed=true]{background:color-mix(in srgb,var(--any) 16%,var(--panel))}
 @media(pointer:coarse){#best button{min-height:44px}}@media(max-width:600px){#best{grid-template-columns:1fr 1fr}#best button{font-size:15.5px}}@media(max-width:400px){#best button{font-size:14.5px;padding-inline:6px}}
 #tip{position:fixed;z-index:9;min-width:170px;max-width:min(320px,92vw);background:var(--ink);color:var(--bg);padding:12px 16px 14px;border-radius:12px;pointer-events:none;overflow-wrap:anywhere;box-shadow:0 6px 24px #0005}
 #tip h3{font-size:13px;font-weight:400;line-height:1.2;margin:10px 0 1px;opacity:.72}#tip h3:first-child{margin-top:0}#tip ul{list-style:none;margin:0;padding:0;font-size:18px;font-weight:600;line-height:1.3}#tip ul.two{columns:2;column-gap:18px}#tip .no{font-weight:400;text-decoration:line-through;opacity:.7}
@@ -90,6 +90,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 <div class="row mid" id="chips"></div>
 <div id="bw"><div id="need"><h2>Best times</h2><output id="ndT" for="nd"></output></div>
 <input type="range" id="nd" min="1" max="1" step="1" aria-label="How many people need to be available">
+<label id="rpW" hidden><input type="checkbox" id="rp" role="switch"> Same time every week</label>
 <p id="bestN" class="mute" role="status" hidden></p><div id="best"></div></div>
 </section>
 <p class="row mid" style="margin-top:30px"><button class="lk" id="toSet" hidden>Edit poll</button></p>
@@ -222,9 +223,11 @@ $('chips').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f
  off.has(p.id)?off.delete(p.id):off.add(p.id);
  drawGroup()};
 const heat=f=>f?`color-mix(in oklab,var(--${mode}) ${Math.round(f*100)}%,var(--${mode[0]}lo))`:'var(--panel)';
-const whoAt=s=>{const g={b:[],p:[],r:[],h:[],'':[]};for(const x of list().filter(x=>!off.has(x.id))){const v=val(x.map,s.d,s.m,s.len);let part=false;if(!v.any)for(let m=s.m;m<s.m+s.len;m+=ATOM)if(x.map[key(s.d,m)])part=true;g[v.c||(v.any?'r':part?'h':'')].push(x.name)}return[['b','In person'],['r','Remote'],['h','Free for part of it'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
+const spots=s=>s.multi||[{d:s.d,m:s.m}];
+const whoAt=s=>{const g={b:[],r:[],h:[],'':[]},P=spots(s);for(const x of list().filter(x=>!off.has(x.id))){const v=P.map(q=>val(x.map,q.d,q.m,s.len));let some=false;if(!v.every(q=>q.any))for(const q of P)for(let m=q.m;m<q.m+s.len;m+=ATOM)if(x.map[key(q.d,m)])some=true;
+ g[v.every(q=>q.p)?'b':v.every(q=>q.any)?'r':some?'h':''].push(x.name)}return[['b','In person'],['r','Remote'],['h',s.multi?'Free some of the time':'Free for part of it'],['','Not available']].filter(([k])=>g[k].length).map(([k,t])=>[t,g[k],!k])};
 let tipEl=null;
-function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<h3>${esc(say(s.d,s.m,s.len))}</h3>`+whoAt(s).map(([a,b,no])=>`<h3>${a}</h3><ul class="${no?'no ':''}${b.length>6?'two':''}">${b.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('');document.body.append(t);
+function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t=tipEl=document.createElement('div');t.id='tip';t.innerHTML=`<h3>${esc(s.multi?s.title:say(s.d,s.m,s.len))}</h3>`+whoAt(s).map(([a,b,no])=>`<h3>${a}</h3><ul class="${no?'no ':''}${b.length>6?'two':''}">${b.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`).join('');document.body.append(t);
  const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;const side=r.width<innerWidth*.5,rt=r.right+10+w<innerWidth-8;t.style.left=(side?(rt?r.right+10:Math.max(8,r.left-w-10)):Math.max(8,r.left+r.width/2-w/2))+'px';t.style.top=Math.max(8,Math.min(innerHeight-h-8,side?r.top+r.height/2-h/2:r.top-h-8))+'px'}
 const gg=$('gGroup'),show=e=>{const c=e.target.closest('.c');if(c&&list().length)tip(c,{...at(c),len:ev.step})};
 gg.addEventListener('pointerover',show);gg.addEventListener('click',show);gg.addEventListener('focusin',show);gg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip()});gg.addEventListener('focusout',()=>tip());
@@ -236,21 +239,31 @@ function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}
  $('none').hidden=!ex&&people.length>1;$('noneT').textContent=ex?'These are made-up people.':people.length?'Only one person has answered so far.':'No one has answered yet.';$('ex').hidden=!edit;$('ex').textContent=ex?'Back to your poll':'See an example heatmap';
  $('legend').hidden=$('bw').hidden=!P.length;$('lo').textContent='0/'+n;$('hi').textContent=n+'/'+n+' available';$('sw').innerHTML=Array.from({length:n+1},(_,i)=>`<i style="background:${heat(n?i/n:0)}"></i>`).join('');
  for(const c of cells(gg)){const{d,m}=at(c),k=S.filter(x=>fits(val(x.map,d,m,ev.step))).length;c.style.background=heat(n?k/n:0);c.dataset.n=k;
-  c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);const on=!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m;c.classList.toggle('on',on);c.classList.toggle('o1',on&&m<=sel.m);c.classList.toggle('oz',on&&m+ev.step>=sel.m+sel.len)}
+  c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);const q=sel&&spots(sel).find(q=>q.d===d&&m<q.m+sel.len&&m+ev.step>q.m);c.classList.toggle('on',!!q);c.classList.toggle('o1',!!q&&m<=q.m);c.classList.toggle('oz',!!q&&m+ev.step>=q.m+sel.len)}
  drawBest(S,n)}
 const hm=m=>clock(m).replace(' ','');
 /* ranges where the same people, at least this many, are free from start to finish: the longest first, then whatever is left on each side */
 function split(F,want){const out=[],todo=[[0,F.length]];while(todo.length){const[lo,hi]=todo.pop();let best=null;
   for(let i=lo;i<hi;i++){let who=F[i].w,j=i+1;if(who.length<want)continue;for(;j<hi&&F[j].d===F[i].d&&F[j].m===F[j-1].m+ev.step&&F[j].at===F[j-1].at+ev.step;j++){const n=who.filter(x=>F[j].w.includes(x));if(n.length<want)break;who=n}if(!best||j-i>best[1]-best[0])best=[i,j]}
   if(best){out.push({d:F[best[0]].d,m:F[best[0]].m,at:F[best[0]].at,len:(best[1]-best[0])*ev.step});todo.push([lo,best[0]],[best[1],hi])}}return out.sort((a,b)=>a.at-b.at)}
-function drawBest(S,n){if(!n){$('best').innerHTML='';return}const st=ev.step,days={};let most=0;
- for(const d of ev.days)for(const m of times()){const w=S.filter(x=>fits(val(x.map,d,m,st))),k=w.length,v=disp(d,m);if(k>most)most=k;(days[v.d]??=[]).push({d,m,w,at:v.m})}
- const want=need?Math.min(need,n):Math.max(1,most),nd=$('nd');nd.max=n;nd.value=want;nd.disabled=n<2;nd.style.accentColor=`var(--${mode})`;$('ndT').textContent=(want===n?`${n}/${n} available`:`At least ${want}/${n} available`)+(mode==='p'?' in person':'');nd.setAttribute('aria-valuetext',`${want} of ${n} or more available`);
- const order=Object.keys(days).sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),cards=[];
- for(const day of order){const out=split(days[day].sort((a,b)=>a.at-b.at),want);
-  if(out.length)cards.push(`<section><h3>${esc(/^\d$/.test(day)?W[day]:local(day).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</h3>${out.map(r=>`<button type="button" data-d="${esc(r.d)}" data-m="${r.m}" data-l="${r.len}" aria-pressed="${!!sel&&sel.d===r.d&&sel.m===r.m&&sel.len===r.len}">${hm(r.at)} - ${hm(r.at+r.len)}</button>`).join('')}</section>`)}
- $('best').innerHTML=cards.join('');$('bestN').hidden=!!cards.length;$('bestN').textContent=most?`No time works for ${want===n&&n>1?'all '+n:want+' people'}${mode==='p'?' in person':''}. The most is ${most}/${n}. Move the slider down to see when.`:'No one shown is free at any time.'}
-$('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{d,m,l}=b.dataset;sel={d,m:+m,len:+l};drawGroup();const x=$('best').querySelector('[aria-pressed=true]');x?.focus();tip(x,sel)};
+let found=[];
+const short=d=>local(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function drawBest(S,n){if(!n){$('best').innerHTML='';return}const st=ev.step,all=[];let groups={};
+ for(const d of ev.days)for(const m of times()){const v=disp(d,m);all.push({d,m,day:v.d,at:v.m,w:S.filter(x=>fits(val(x.map,d,m,st)))})}
+ /* repeats: the same weekday and time on two or more dates, counting only people free on all of them */
+ const by={};if(ev.mode==='dates')for(const x of all)(by[local(x.day).getDay()+'_'+x.at]??=[]).push(x);
+ const can=Object.values(by).some(a=>a.length>1),rep=can&&$('rp').checked;$('rpW').hidden=!can;
+ if(rep)for(const k in by){const a=by[k];if(a.length<2)continue;const wd=k.split('_')[0];(groups[wd]??=[]).push({d:a.map(x=>x.day).join(),m:a[0].at,at:a[0].at,w:a.reduce((w,x)=>w.filter(p=>x.w.includes(p)),a[0].w),multi:a.map(x=>({d:x.d,m:x.m}))})}
+ else for(const x of all)(groups[x.day]??=[]).push(x);
+ const most=Math.max(0,...Object.values(groups).flat().map(x=>x.w.length)),want=need?Math.min(need,n):Math.max(1,most),nd=$('nd');nd.max=n;nd.value=want;nd.disabled=n<2;nd.style.accentColor=`var(--${mode})`;$('ndT').textContent=(want===n?`${n}/${n} available`:`At least ${want}/${n} available`)+(mode==='p'?' in person':'');nd.setAttribute('aria-valuetext',`${want} of ${n} or more available`);
+ const order=Object.keys(groups).sort(ev.mode==='week'||rep?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),cards=[];found=[];
+ for(const day of order){const g=groups[day].sort((a,b)=>a.at-b.at),out=split(g,want);if(!out.length)continue;const ds=rep?out[0].d.split(','):null,name=/^\d$/.test(day)?W[day]:local(day).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  cards.push(`<section><h3>${esc(rep?name+'s':name)}</h3>${rep?`<p>${ds.length} weeks: ${esc(ds.map(short).join(', '))}</p>`:''}${out.map(r=>{const x={d:r.d,m:r.m,len:r.len};if(rep){x.multi=g.find(y=>y.d===r.d&&y.at===r.at).multi;x.title=`${name}s, ${clock(r.at)} to ${clock(r.at+r.len)}`}found.push(x);
+   return`<button type="button" data-r="${found.length-1}" aria-pressed="${!!sel&&!sel.multi===!x.multi&&sel.d===x.d&&sel.m===x.m&&sel.len===x.len}">${hm(r.at)} - ${hm(r.at+r.len)}</button>`}).join('')}</section>`)}
+ const ppl=want===n&&n>1?'all '+n:want===1?'anyone':want+' people',inp=mode==='p'?' in person':'';
+ $('best').innerHTML=cards.join('');$('bestN').hidden=!!cards.length;$('bestN').textContent=most?`No time works for ${ppl}${inp}${rep?' every week':''}. The most is ${most}/${n}. Move the slider down to see when.`:rep?`No one is free${inp} at the same time every week.`:'No one shown is free at any time.'}
+$('rp').onchange=()=>{need=0;sel=null;tip();drawGroup()};
+$('best').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=found[b.dataset.r];drawGroup();const x=$('best').querySelector('[aria-pressed=true]');x?.focus();tip(x,sel)};
 
 /* settings */
 $('wkd').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-v="${d}">${W[d].slice(0,3)}</button>`).join('');
