@@ -47,7 +47,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 .p{background:var(--p)!important}.r{background:var(--r)!important}.b{background:var(--p)!important}
 #gGroup .on{--s:var(--ink);box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s)}#gGroup .on.o1{box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s),inset 0 3px var(--s)}#gGroup .on.oz{box-shadow:inset 3px 0 var(--s),inset -3px 0 var(--s),inset 0 -3px var(--s)}#gGroup .on.o1.oz{box-shadow:inset 0 0 0 3px var(--s)}#gGroup .on{border-inline-color:var(--ink)}
 .gap{grid-column:1/-1;height:14px}
-.scroll{overflow-x:auto}
+.scroll{--W:max(100%,min(100vw - 48px,var(--w,0px)));overflow-x:auto;width:var(--W);margin-left:calc((100% - var(--W))/2)}.hd small{white-space:nowrap}
 .brush{margin:14px 0 6px}.brush button{display:flex;align-items:center;gap:8px;padding-inline:12px}.brush i{width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.brush i.p,.brush i.r,.brush i.b{border:0}
 #tz{width:auto}@media(max-width:600px){#tzw{flex-wrap:nowrap}#tzw label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tz{flex:1}#share{flex:none}.tabs button{font-size:16px}.brush{display:grid;grid-template-columns:1.5fr 1fr 1fr;margin-top:8px}.brush button{flex-direction:column;gap:3px;padding:7px 2px;font-size:15px;line-height:1.1}#title{font-size:25px}}
 .touch{display:none}@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
@@ -64,7 +64,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 <div class="row"><button class="go" id="goB">Continue</button><b id="whoE" role="alert"></b></div><p class="mute">Been here before? Use the same name to change your times. Without a password, anyone with the link can edit your times. Don’t reuse a real password.</p></form>
 <div id="paint" hidden><p class="row" style="justify-content:space-between;margin-block:-6px"><span>Filling in as <b id="meN"></b></span><button class="lk" id="swap" type="button">Switch person</button></p>
 <div class="brush row" id="brush" role="group" aria-label="Mark times as"></div>
-<p class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:8px"><span class="mute" id="hint"><span class="mouse">Click and drag over the times you’re available. You can edit them any time.</span><span class="touch">Drag over your times. To scroll, swipe on the hours.</span></span><b id="st" role="status" style="flex:none;min-width:4em;max-width:45%;text-align:right"></b></p>
+<p class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:8px"><span class="mute" id="hint"><span class="mouse">Click and drag over the times you’re available. You can edit them any time.</span><span class="touch">Drag over your times. To scroll, swipe on the hours or days.</span></span><b id="st" role="status" style="flex:none;min-width:4em;max-width:45%;text-align:right"></b></p>
 <div class="scroll"><div class="grid" id="gMine" role="group" aria-label="Your availability"></div></div>
 </div>
 </section>
@@ -166,11 +166,13 @@ $('toSet').onclick=()=>setTab('set');
 
 /* grids */
 function build(g){const at={},R=new Set(),C=new Set();for(const d of ev.days)for(const m of times()){const x=disp(d,m);at[key(x.d,x.m)]=[d,m];R.add(x.m);C.add(x.d)}
- const rows=[...R].sort((a,b)=>a-b),D=[...C].sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),st=ev.step;
- g.style.gridTemplateColumns=`54px repeat(${D.length},minmax(${D.length>7?58:36}px,1fr))`;let first=true;
- g.innerHTML='<div class="tm"></div>'+D.map(d=>{if(/^\d$/.test(d))return`<div class="hd">${W[d].slice(0,3)}</div>`;const x=local(d);return`<div class="hd">${esc(x.toLocaleDateString(undefined,{weekday:'short'}))}<small>${esc(x.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</small></div>`}).join('')
- +rows.map((m,i)=>{const gap=i&&m-rows[i-1]>st,hr=m%60<st;return(gap?'<div class="gap"></div>':'')+`<div class="tm">${hr||!i||gap?clock(m):''}</div>`+D.map((d,j)=>{const p=at[key(d,m)];if(!p)return'<span></span>';
-  const k='c'+(hr||!at[key(d,m-st)]?' h':'')+(at[key(d,m+st)]?'':' z'),t=first?0:-1;first=false;return`<button type="button" class="${k}" data-k="${k}" data-d="${esc(p[0])}" data-m="${p[1]}" data-i="${i}" data-j="${j}" tabindex="${t}"></button>`}).join('')}).join('')}
+ const rows=[...R].sort((a,b)=>a-b),D=[...C].sort(ev.mode==='week'?(a,b)=>(+a+6)%7-(+b+6)%7:undefined),st=ev.step,min=D.length>7?50:36,wkOf=d=>{const x=local(d);x.setDate(x.getDate()-x.getDay());return iso(x)},
+  brk=D.map((d,j)=>ev.mode==='dates'&&j>0&&wkOf(d)!==wkOf(D[j-1])),sp=j=>brk[j]?'<span></span>':'';
+ g.style.gridTemplateColumns='54px '+D.map((d,j)=>(brk[j]?'14px ':'')+`minmax(${min}px,1fr)`).join(' ');
+ g.parentNode.style.setProperty('--w',58+D.length*(min+8)+brk.filter(Boolean).length*18+'px');let first=true;
+ g.innerHTML='<div class="tm"></div>'+D.map((d,j)=>{if(/^\d$/.test(d))return`<div class="hd">${W[d].slice(0,3)}</div>`;const x=local(d);return sp(j)+`<div class="hd">${esc(x.toLocaleDateString(undefined,{weekday:'short'}))}<small>${esc(x.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</small></div>`}).join('')
+ +rows.map((m,i)=>{const gap=i&&m-rows[i-1]>st,hr=m%60<st;return(gap?'<div class="gap"></div>':'')+`<div class="tm">${hr||!i||gap?clock(m):''}</div>`+D.map((d,j)=>{const p=at[key(d,m)];if(!p)return sp(j)+'<span></span>';
+  const k='c'+(hr||!at[key(d,m-st)]?' h':'')+(at[key(d,m+st)]?'':' z'),t=first?0:-1;first=false;return sp(j)+`<button type="button" class="${k}" data-k="${k}" data-d="${esc(p[0])}" data-m="${p[1]}" data-i="${i}" data-j="${j}" tabindex="${t}"></button>`}).join('')}).join('')}
 const cells=g=>g.querySelectorAll('.c');
 const at=c=>({d:c.dataset.d,m:+c.dataset.m});
 for(const g of[$('gMine'),$('gGroup')])g.addEventListener('keydown',e=>{const c=e.target.closest('.c'),v={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!c||!v)return;e.preventDefault();
@@ -227,16 +229,15 @@ function tip(el,s){if(tipEl){tipEl.remove();tipEl=null}if(!el||!s)return;const t
 const gg=$('gGroup'),show=e=>{const c=e.target.closest('.c');if(c&&list().length)tip(c,{...at(c),len:ev.step})};
 gg.addEventListener('pointerover',show);gg.addEventListener('click',show);gg.addEventListener('focusin',show);gg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip()});gg.addEventListener('focusout',()=>tip());
 addEventListener('scroll',()=>tip(),{passive:true,capture:true});addEventListener('pointerdown',e=>{if(!e.target.closest('#gGroup,#best'))tip()});addEventListener('keydown',e=>{if(e.key==='Escape')tip()});
-function fit(g){if(!ev||!g.offsetParent)return;const mine=g!==gg,st=ev.step,n=new Set([...cells(g)].map(c=>c.dataset.i)).size,hd=g.querySelector('.hd').offsetHeight,sh=$('shBox').hidden?0:$('shBox').offsetHeight+14,
- top=g.getBoundingClientRect().top+scrollY+hd-sh,under=mine?18:$('chips').offsetHeight+24,k=st/30,min=mine?(st<30?10:16*k):(st<30?7:12*k),max=st<30?12:st>30?34:22;
- g.style.setProperty('--h',Math.round(Math.max(min,Math.min(max,(innerHeight-top-under)/n))*2)/2+'px')}
-const fitAll=()=>{fit($('gMine'));fit(gg)};addEventListener('resize',fitAll);document.fonts?.ready.then(fitAll);
+function fit(){if(!ev)return;const st=ev.step,n=new Set([...cells(gg)].map(c=>c.dataset.i)).size||1,k=st/30,min=st<30?11:16*k,max=st<30?14:st>30?36:22,
+ h=Math.round(Math.max(min,Math.min(max,(innerHeight-490)/n))*2)/2+'px';for(const g of[$('gMine'),gg])g.style.setProperty('--h',h)}
+const fitAll=fit;addEventListener('resize',fitAll);document.fonts?.ready.then(fitAll);
 function drawGroup(){if(!ev)return;if(people.length>1&&ex){ex=false;off.clear()}const P=list();chips(P);const S=P.filter(x=>!off.has(x.id)),n=S.length;
  $('none').hidden=!ex&&people.length>1;$('noneT').textContent=ex?'These are made-up people.':people.length?'Only one person has answered so far.':'No one has answered yet.';$('ex').hidden=!edit;$('ex').textContent=ex?'Back to your poll':'See an example heatmap';
  $('legend').hidden=$('bw').hidden=!P.length;$('lo').textContent='0/'+n;$('hi').textContent=n+'/'+n+' available';$('sw').innerHTML=Array.from({length:n+1},(_,i)=>`<i style="background:${heat(n?i/n:0)}"></i>`).join('');
  for(const c of cells(gg)){const{d,m}=at(c),k=S.filter(x=>fits(val(x.map,d,m,ev.step))).length;c.style.background=heat(n?k/n:0);c.dataset.n=k;
   c.setAttribute('aria-label',`${say(d,m)}, ${k} of ${n} available`);const on=!!sel&&sel.d===d&&m<sel.m+sel.len&&m+ev.step>sel.m;c.classList.toggle('on',on);c.classList.toggle('o1',on&&m<=sel.m);c.classList.toggle('oz',on&&m+ev.step>=sel.m+sel.len)}
- drawBest(S,n);fit(gg)}
+ drawBest(S,n)}
 const hm=m=>clock(m).replace(' ','');
 /* ranges where the same people, at least this many, are free from start to finish: the longest first, then whatever is left on each side */
 function split(F,want){const out=[],todo=[[0,F.length]];while(todo.length){const[lo,hi]=todo.pop();let best=null;
@@ -269,14 +270,14 @@ const hrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<option value="${(a+i)*60}">$
 $('fFrom').innerHTML=hrs(0,23);$('fTo').innerHTML=hrs(1,24);
 const modeUI=()=>{$('wk').hidden=$('fMode').value!=='week';$('dt').hidden=!$('wk').hidden};$('fMode').onchange=modeUI;
 let formFor=null;
-function fillForm(){const k=ev?JSON.stringify(ev):'new';if(formFor===k)return;formFor=k;const e=ev||{title:'',note:'',mode:'week',days:['1','2','3','4','5'],from:540,to:1020,step:30};
+function fillForm(){const k=ev?JSON.stringify(ev):'new';if(formFor===k)return;formFor=k;const e=ev||{title:'',note:'',mode:'week',days:['1','2','3','4','5'],from:540,to:1020,step:15};
  $('fTitle').value=e.title;$('fMode').value=e.mode;wkSet.clear();dtSet.clear();for(const d of e.mode==='week'?e.days:['1','2','3','4','5'])wkSet.add(d);if(e.mode==='dates')for(const d of e.days)dtSet.add(d);mark($('wkd'),wkSet);cm=e.mode==='dates'?local(e.days[0]):new Date();cm.setDate(1);cal();
  $('fFrom').value=e.from;$('fTo').value=e.to;$('fStep').value=e.step;$('fTz').innerHTML=tzList([e.tz||myTz,myTz]);$('fTz').value=e.tz||myTz;$('fSave').textContent=ev?'Save changes':'Create poll';
  $('fBack').hidden=$('fNew').hidden=$('newNote').hidden=!ev;modeUI()}
 async function savePoll(fresh){const M=$('fMode').value;let days=[];$('err').textContent='';const bad=t=>{$('err').textContent=t};
  if(!$('fTitle').value.trim())return bad('Give your event a name.');
  if(M==='week')days=['1','2','3','4','5','6','0'].filter(d=>wkSet.has(d));
- else{days=[...dtSet].sort();if(days.length>14)return bad('Choose 14 dates or fewer.')}
+ else{days=[...dtSet].sort();if(days.length>31)return bad(`Choose 31 dates or fewer. You have ${days.length}.`)}
  if(!days.length)return bad('Choose at least one day.');const from=+$('fFrom').value,to=+$('fTo').value;if(to<=from)return bad('The end time must be after the start time.');
  const body={title:$('fTitle').value.trim(),mode:M,days,from,to,step:+$('fStep').value,tz:$('fTz').value||myTz};
  $('fSave').disabled=true;try{if(ev){if(!await rpc('update_poll',{pid,k:key0,b:body}))throw 0;await load();setTab('mine')}

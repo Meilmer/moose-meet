@@ -31,7 +31,7 @@ begin
   if b is null or jsonb_typeof(b) <> 'object' or length(b::text) > 4000
     or coalesce(length(trim(b->>'title')), 0) not between 1 and 80
     or coalesce(b->>'mode', '') not in ('week', 'dates')
-    or coalesce(jsonb_typeof(b->'days'), '') <> 'array' or jsonb_array_length(b->'days') not between 1 and 14
+    or coalesce(jsonb_typeof(b->'days'), '') <> 'array' or jsonb_array_length(b->'days') not between 1 and 31
     or coalesce((b->>'step')::int, 0) not in (15, 30, 60)
     or coalesce((b->>'from')::int, -1) not between 0 and 1425
     or coalesce((b->>'to')::int, 0) not between (b->>'from')::int + 15 and 1440
