@@ -64,7 +64,7 @@ main{max-width:712px;margin:auto;padding:18px 16px 48px}
 <div class="row"><button class="go" id="goB">Continue</button><b id="whoE" role="alert"></b></div><p class="mute">Been here before? Use the same name to change your times. Without a password, anyone with the link can edit your times. Don’t reuse a real password.</p></form>
 <div id="paint" hidden><p class="row" style="justify-content:space-between;margin-block:-6px"><span>Filling in as <b id="meN"></b></span><button class="lk" id="swap" type="button">Switch person</button></p>
 <div class="brush row" id="brush" role="group" aria-label="Mark times as"></div>
-<p class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mute" id="hint"><span class="mouse">Click and drag over the times you’re available. You can come back and change them any time.</span><span class="touch">Drag over your times. To scroll, swipe on the hours.</span></span><b id="st" role="status"></b></p>
+<p class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:8px"><span class="mute" id="hint"><span class="mouse">Click and drag over the times you’re available. You can edit them any time.</span><span class="touch">Drag over your times. To scroll, swipe on the hours.</span></span><b id="st" role="status" style="flex:none;min-width:4em;max-width:45%;text-align:right"></b></p>
 <div class="scroll"><div class="grid" id="gMine" role="group" aria-label="Your availability"></div></div>
 </div>
 </section>
@@ -187,7 +187,7 @@ $('gMine').addEventListener('click',e=>{if(e.detail===0){const c=e.target.closes
 
 let who=null,timer=0;
 function status(t){$('st').textContent=t}
-function drawWho(){$('who').hidden=!!who;$('paint').hidden=!who;if(who)$('meN').textContent=who.name}
+function drawWho(){$('who').hidden=!!who;$('paint').hidden=!who;if(who)$('meN').textContent=who.name;fitAll()}
 function enter(r,token){who={name:r.name,token};store.set('mm-me-'+pid,{token});draft=toMap(r.runs);dirty=false;status('');drawWho();drawMine()}
 $('who').onsubmit=async e=>{e.preventDefault();$('whoE').textContent='';$('goB').disabled=true;
  try{const r=await rpc('sign_in',{pid,person:$('name').value,pass:$('pass').value});if(r.ok){enter(r,r.token);$('pass').value=''}else $('whoE').textContent='That name is taken here, and the password doesn’t match.'}
@@ -204,7 +204,7 @@ async function save(){if(saving||!dirty||!who)return;saving=true;const body=toRu
 const EX=()=>{const D=ev.days,T=ev.to-ev.from,f=x=>ev.from+Math.round(x*T/ev.step)*ev.step;return[['Ana',[[0,.1,.5,'b'],[1,.2,.8,'p'],[2,0,.4,'r'],[3,.3,.7,'b'],[4,.5,1,'r']]],['Ben',[[0,.25,.75,'r'],[1,.3,.7,'b'],[3,.2,.6,'p'],[4,.4,.9,'b']]],['Chloe',[[1,.1,.6,'p'],[2,.2,.7,'r'],[3,.4,.9,'b']]],['Dev',[[0,0,.4,'p'],[1,.4,1,'b'],[2,.3,.6,'b'],[3,.35,.65,'r'],[4,.1,.6,'p']]]].map(([name,r],i)=>({id:'ex'+i,name,map:toMap(r.filter(x=>D[x[0]]).map(([j,a,b,m])=>({d:D[j],a:f(a),b:f(b),m})))}))};
 const list=()=>ex?EX():people;
 $('ex').onclick=()=>{ex=!ex;off.clear();drawGroup()};
-$('mode').innerHTML=[['any','All available'],['p','Available in person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+$('mode').innerHTML=[['any','Any availability'],['p','In person']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;for(const x of $('mode').children)x.setAttribute('aria-pressed',x===b);drawGroup()};
 $('len').onchange=()=>drawGroup();
 let chipKey='';
