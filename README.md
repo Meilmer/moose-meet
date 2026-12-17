@@ -14,6 +14,7 @@ Find a time that works in person, remotely or both. Each poll has its own link, 
 - `config.js`: the Supabase project URL and publishable key
 - `setup.sql`: the database tables, rules and functions
 - `icon.svg`: the browser tab icon
+- `preview.png`: the picture shown when a link is shared
 
 ## Good to know
 
