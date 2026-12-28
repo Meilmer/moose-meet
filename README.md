@@ -20,4 +20,4 @@ Find a time that works in person, remotely or both. Each poll has its own link, 
 
 - Anyone with a poll's link can see its answers.
 - Only the browser that created a poll can edit it or remove people.
-- Free Supabase projects pause after about a week without activity. Resume yours from the Supabase dashboard.
+- Free Supabase projects pause after about a week without activity. The **Keep database awake** task in the Actions tab visits it twice a week to prevent that. If it ever pauses anyway, resume it from the Supabase dashboard.
